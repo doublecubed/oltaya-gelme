@@ -83,4 +83,21 @@ The GDD, card data and code use Turkish terms. This table gives their English me
 | sureDoldu | time is up | Timeout action |
 | hakemDevral | take over as referee | Optional |
 | depo | store / storage adapter | |
+| uygula | apply | `uygula(oyun, eylem, kartlar)`, the engine entry point |
+| normallestir | normalise | Restore the state shape after a database round trip |
+| tahmin | guess | Message step where the target guesses |
+| kararaGec | go to decision | End the discussion early |
+| devam | continue | Leave the lens step, next message |
+| sorulabilir | can be asked | The player whose name is on a message |
+| ele (geçirilmiş) | hijacked | Queue of players whose account fell; their name sends a fake message |
+| bedava | free (use) | Daily free actions from characters and day cards |
+| zamanlama | timing | Countdown lengths |
+| sonuc (mesaj) | result codes | e.g. `endeks-1`, `hesapDustu:banka` |
 | kabul / red, neden | accepted / rejected, reason | |
+| hakem döngüsü (`hakemDongusu`) | referee loop | Listens to `eylemler` and calls `eylemiIsle` for each unprocessed action |
+| zamanlayıcı (`zamanlayici`) | timer | Client helper that sends `sureDoldu` when a deadline passes |
+| kalıcı (`kalici`) | persistent | Where the player's name and last room are stored in the browser |
+| istemci (`depoIstemci`) | client | Storage adapter for the client SDK |
+| uçtan uca (`uctanuca`) | end to end | Full-game emulator test |
+| ekran | screen | `src/ekran/`, one component per phase |
+| HaftaFisi | Week Receipt (screen) | End-of-game summary screen |

@@ -92,3 +92,25 @@ Template:
 - Context: The design package is in Turkish. The project is a graduate course deliverable.
 - Decision: New project documents (`README.md`, `docs/*`) are written in English. The GDD and card texts stay in Turkish, and the game's UI language is Turkish.
 - GDD deviation: no.
+
+## D-012: Compressed three-day schedule and scope cuts
+- Date: 2026-12-06 · Status: Accepted
+- Context: The midterm deadline is 9 December 2026, three days after M0. A single developer (Claude) writes the code. The M1–M5 plan was a cut-down version of the GDD's 9-week roadmap and doesn't fit.
+- Decision: 6 Dec: scaffold and rules engine. 7 Dec: Firebase layer, deploy, first screens. 8 Dec: remaining screens and a full game on real phones. 9 Dec: buffer. Cut or reduced: (1) the 1,000-game parity check against `sim.py` is replaced by a smoke simulation (OI-005 stays open); (2) referee takeover (`hakemDevral`) is cut, though a reloading host still resumes; (3) no offline service worker; (4) security-rule tests cover a core set only.
+- Consequences: The engine's balance is only sanity-checked, not verified. These items return in the post-midterm backlog.
+- GDD deviation: yes, GDD "MVP, yol haritası ve test planı" (roadmap and test plan).
+
+## D-013: Rule interpretations where the GDD is silent or ambiguous
+- Date: 2026-12-06 · Status: Accepted (pending designer confirmation, OI-018)
+- Context: Implementing rules v0.3 needed decisions that the GDD and `kartlar.json` don't pin down.
+- Decision:
+  1. **Task hand:** each player holds two task cards (as in design screen 03) and draws a replacement after doing one. There is no separate "Paylaş" (share) action: doing a sharing task opens that Showcase item. If the character has no value for that item (Nermin has no school), the task is done without opening anything. A Showcase item opened twice counts once in the bag.
+  2. **Passwords:** strength 0..3, with `strength + 1` words. Level 0 is weak. The first word comes from the character's Showcase (pet, else team, else district).
+  3. **Shortcut:** the account that is unlocked and weakened is chosen at random among the player's non-fallen accounts (GDD), not taken from the task card's `hesap` field.
+  4. **Hijack message:** when an account falls, the player's name joins a queue. The next message sent to another player comes from that name on WhatsApp with "new number", using pretext B08 and a money request (I05, I07 or I09). It is always a scam and is not targeted. Asking ("Sor") goes to the hijacked player, whose truthful answer is "I didn't write it". Recovering all of a player's accounts removes them from the queue.
+  5. **Asking:** "Sor" is allowed when the sender is a player (the `{SAG}` player or a hijacked player), not for targeted messages, at most once per message. The asked player sees the truth privately and answers with a button.
+  6. **Evening steps:** reading and the first guess are one step (`tahmin`); `sesliOkudum` is dropped. A decision requires a guess or the guess timeout. The target may end the discussion early (`kararaGec`). The lens step ends with `devam` or a timeout. The hidden trace is shown only after Verify (GDD).
+  7. **Characters:** Deniz's 45 s and Nermin's free Verify use the message channel (`kanal`). Mert's extra word applies to pretexts B02 and B16 and senders G05, G10 and G16 (OI-016). Day card D07 gives +2 for the evening's first blocked scam.
+  8. **Endings:** the index is clamped to 0..12. Reaching 0 ends the game at once (at a decision or at night). After the last night the group wins if the task target is reached.
+- Consequences: Each interpretation is easy to change in `src/motor/uygula.ts` if the designer disagrees.
+- GDD deviation: interpretations, not deviations; item 1 merges the GDD's `paylas` action into `gorevYap`, and item 6 removes `sesliOkudum` and `mercekAc`.

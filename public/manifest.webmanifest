@@ -1,0 +1,12 @@
+{
+  "name": "Oltaya Gelme!",
+  "short_name": "Oltaya Gelme",
+  "description": "Birlikte oynanan bir siber güvenlik oyunu.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4EDE1",
+  "theme_color": "#2B2A28",
+  "icons": [{ "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

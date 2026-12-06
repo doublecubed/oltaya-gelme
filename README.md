@@ -26,7 +26,8 @@ The site is a static TypeScript/Preact app served from GitHub Pages. Firebase pr
 | [referans/sim.py](referans/sim.py) | Reference Python implementation of the rules (Monte Carlo simulation). |
 | [tasarim/](tasarim/) | Screen designs (PNG), design source files, design tokens. |
 | [belgeler/](belgeler/) | GDD as PDF, phase flow diagram. |
-| `src/` | Application code (not yet created; layout in the technical spec). |
+| [src/](src/) | Application code: `motor/` rules engine, `hakem/` referee, `ag/` Firebase wiring, `ekran/` screens, `sim/` bots and simulation. Layout in the technical spec §3. |
+| [test/](test/) | Emulator tests: security rules and a full four-client game. |
 
 ## Stack
 
@@ -34,7 +35,21 @@ TypeScript · Vite · Preact · PWA · Firebase (Anonymous Auth, Realtime Databa
 
 ## Running locally
 
-*To be filled in when the app scaffold exists (milestone M1).* It will need Node.js, the Firebase CLI, and the Firebase Emulator Suite. No Blaze plan is needed for local development.
+Requirements: Node.js 20+ (developed on 24). For the Firebase parts (from M2): the Firebase CLI and Java 11+ for the Emulator Suite. No Blaze plan is needed.
+
+```sh
+npm install
+npm test            # engine tests + smoke simulation
+npm run lint        # includes the layer-boundary rules
+npm run dev         # local dev server, against the real Firebase project
+npm run build       # typecheck + production build into dist/
+npm run test:rules  # security rules + full-game test (starts the emulators; needs Java)
+npm run deploy:rules  # publish database.rules.json to the Firebase project
+```
+
+To play locally without touching the real database, run `npm run emulators` in one terminal and `npm run dev:emu` in another. Each browser tab is then a separate player, and phones on the same Wi-Fi can open the LAN address Vite prints.
+
+Pushing to `main` deploys the site to GitHub Pages.
 
 ## Credits
 

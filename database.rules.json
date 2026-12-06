@@ -1,0 +1,83 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "lobi": {
+      ".read": "auth != null",
+      ".indexOn": ["sonAktivite"],
+      "$kod": {
+        ".write": "auth != null && root.child('odalar/' + $kod + '/meta/hakemUid').val() === auth.uid",
+        ".validate": "newData.hasChildren(['ad', 'oyuncuSayisi', 'kapasite', 'mod', 'sonAktivite'])",
+        "ad": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "oyuncuSayisi": { ".validate": "newData.isNumber()" },
+        "kapasite": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 5" },
+        "mod": { ".validate": "newData.val() === 'tam' || newData.val() === 'ders'" },
+        "olusturma": { ".validate": "newData.isNumber()" },
+        "sonAktivite": { ".validate": "newData.isNumber()" },
+        "$diger": { ".validate": false }
+      }
+    },
+
+    "odalar": {
+      "$kod": {
+        ".write": "auth != null && !newData.exists() && data.child('meta/hakemUid').val() === auth.uid",
+
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.child('olusturan').val() === auth.uid && newData.child('hakemUid').val() === auth.uid) || (data.exists() && data.child('hakemUid').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['kod', 'olusturan', 'hakemModu', 'hakemUid', 'gorunurluk', 'asama', 'olusturma'])",
+          "kod": { ".validate": "newData.val() === $kod" },
+          "olusturan": { ".validate": "newData.isString() && (!data.exists() || data.val() === newData.val())" },
+          "hakemModu": { ".validate": "newData.val() === 'istemci'" },
+          "hakemUid": { ".validate": "newData.isString()" },
+          "gorunurluk": { ".validate": "newData.val() === 'acik' || newData.val() === 'ozel'" },
+          "asama": { ".validate": "newData.val() === 'lobi' || newData.val() === 'oyunda' || newData.val() === 'bitti'" },
+          "kapasite": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 5" },
+          "olusturma": { ".validate": "newData.isNumber()" },
+          "semaSurumu": { ".validate": "newData.isNumber()" },
+          "$diger": { ".validate": false }
+        },
+
+        "uyeler": {
+          ".read": "auth != null && data.child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && (data.exists() || (newData.exists() && root.child('odalar/' + $kod + '/meta/asama').val() === 'lobi'))) || (!newData.exists() && root.child('odalar/' + $kod + '/meta/hakemUid').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['ad'])",
+            "ad": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
+            "katilma": { ".validate": "newData.isNumber()" },
+            "bagli": { ".validate": "newData.isBoolean()" },
+            "sonGorulme": { ".validate": "newData.isNumber()" },
+            "$diger": { ".validate": false }
+          }
+        },
+
+        "eylemler": {
+          ".read": "auth != null && root.child('odalar/' + $kod + '/meta/hakemUid').val() === auth.uid",
+          "$eylemId": {
+            ".write": "auth != null && !data.exists() && newData.exists() && root.child('odalar/' + $kod + '/uyeler/' + auth.uid).exists()",
+            ".validate": "newData.hasChildren(['oyuncu', 'tur', 'zaman']) && newData.child('oyuncu').val() === auth.uid && newData.child('zaman').val() === now && newData.child('tur').isString() && newData.child('tur').val().length <= 20"
+          }
+        },
+
+        "islenen": {
+          ".read": "auth != null && root.child('odalar/' + $kod + '/uyeler/' + auth.uid).exists()",
+          ".write": "auth != null && root.child('odalar/' + $kod + '/meta/hakemUid').val() === auth.uid"
+        },
+
+        "oyun": {
+          ".read": "auth != null && root.child('odalar/' + $kod + '/meta/hakemUid').val() === auth.uid",
+          ".write": "auth != null && root.child('odalar/' + $kod + '/meta/hakemUid').val() === auth.uid",
+          "durum": {
+            ".read": "auth != null && root.child('odalar/' + $kod + '/uyeler/' + auth.uid).exists()"
+          },
+          "ozel": {
+            "$uid": {
+              ".read": "auth != null && auth.uid === $uid"
+            }
+          }
+        }
+      }
+    }
+  }
+}

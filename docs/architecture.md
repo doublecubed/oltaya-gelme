@@ -127,11 +127,11 @@ Before paying, all of this can be tested locally, because the Firebase Emulator 
 
 | Environment | Frontend | Backend |
 |---|---|---|
-| Local development | `vite dev` | Firebase Emulator Suite (Auth, Database, and Functions later) |
-| Production | GitHub Pages, deployed by a GitHub Actions workflow on push to `main` | One Firebase project, Spark plan, Realtime Database in `europe-west1` |
+| Local development | `npm run dev:emu` (Vite in `emulator` mode, also served on the LAN) | Firebase Emulator Suite (`npm run emulators`: Auth, Database, and Functions later). In emulator mode each browser tab is a separate player (session-scoped auth and storage) |
+| Production | GitHub Pages, deployed by `.github/workflows/deploy.yml` on push to `main` (lint, test, build with `VITE_BASE=/<repo>/`, Pages upload) | One Firebase project (`oltaya-gelme-234f8`), Spark plan, Realtime Database in `europe-west1`. Security rules are deployed by hand with `npm run deploy:rules` |
 
 - Routing is **hash-based** because GitHub Pages cannot rewrite paths.
-- The Firebase web config is public by design. Protection comes from the security rules (and later App Check), not from keeping the config secret.
+- The Firebase web config is public by design and committed in `src/ag/firebaseConfig.ts`. Protection comes from the security rules (and later App Check), not from keeping the config secret.
 
 ## 8. Known architectural trade-offs (client-referee mode)
 

@@ -47,13 +47,14 @@ Template:
 - Type: risk · Severity: medium · Status: open · Opened: 2026-12-06 · Milestone: M2
 - Description: Mobile browsers suspend JavaScript in background tabs. If the host switches apps, nobody processes actions.
 - Impact: The game freezes for everyone until the host returns.
-- Next step / options: Wake Lock plus a lobby warning (M2). Catch-up processing when the host returns (M2). Optional referee takeover via `hakemDevral` (technical spec §9). Fully fixed by server mode.
+- Next step / options: Wake Lock plus a lobby warning (M2). Catch-up processing when the host returns (M2). Referee takeover (`hakemDevral`) is cut for the midterm (D-012). Fully fixed by server mode.
 
 ### OI-005: Simulation parity needs the simulated strategies ported too
-- Type: question · Severity: medium · Status: open · Opened: 2026-12-06 · Milestone: M1
-- Description: The "within 3 points of `sim.py`" target compares win rates per strategy. `sim.py` models player decisions with probabilities (`ASSUMPTIONS`) and abstract message categories, and it can optionally use the real deck. To compare, the TypeScript side needs bots that make the same probabilistic choices.
-- Impact: Defines when M1 is done. It is easy to end up comparing different things.
-- Next step / options: Port the strategy bots into `src/sim/`, using the same assumptions. Compare against `sim.py` run on the real deck (`v0.3-kartlar`). Record which `sim.py` configuration is the baseline.
+- Type: question · Severity: medium · Status: deferred (D-012) · Opened: 2026-12-06 · Milestone: post-midterm
+- Description: The "within 3 points of `sim.py`" target compares win rates per strategy. `sim.py` models player decisions with probabilities (`ASSUMPTIONS`) and abstract message categories, and can optionally use the real deck. A real comparison needs bots that make the same probabilistic choices.
+- Impact: Balance is only sanity-checked for the midterm.
+- Status 2026-12-06: the smoke simulation (`src/sim/`, 300 games per strategy, 4 players) gives careful 82% (GDD 83%), block-all 55% (GDD 38%), verify-all 11% (GDD 5%), obey-all 0% (GDD 0%). Same ordering as the GDD. The bots are not a port of `sim.py`'s strategies, so the differences don't mean much yet.
+- Next step / options: Port `sim.py`'s strategy bots and assumptions into `src/sim/` and compare against `sim.py` run on the real deck (`v0.3-kartlar`).
 
 ### OI-006: Some screens haven't been designed
 - Type: design · Severity: medium · Status: open · Opened: 2026-12-06 · Milestone: M3
@@ -115,6 +116,40 @@ Template:
 - Impact: Disclosure in the information notice. Ethics board approval for research sessions.
 - Next step / options: Use `europe-west1`. Store no personal data beyond display names. Delete rooms after the game ends.
 
+### OI-016: Parcel-related cards are not tagged in the data
+- Type: tech-debt · Severity: low · Status: open · Opened: 2026-12-06 · Milestone: post-midterm
+- Description: Mert's ability applies to "kargo bahaneli" (parcel-pretext) messages, but `kartlar.json` has no tag for them. The engine lists B02, B16 (pretexts) and G05, G10, G16 (senders) in `src/motor/mesaj.ts`.
+- Impact: Editing card texts could silently change the ability.
+- Next step / options: Add a `kargo: true` field in `veri/build_cards.py` and read it in the engine.
+
+### OI-017: What is the task card's `hesap` field for?
+- Type: question · Severity: low · Status: open · Opened: 2026-12-06 · Milestone: —
+- Description: Every task card names an account (`hesap`), but the GDD says a shortcut weakens a random account. The engine follows the GDD (D-013 item 3), so the field is only shown on the card.
+- Impact: Thematic mismatch: "pay the rent" by shortcut may weaken the social media account.
+- Next step / options: Ask the designer. Changing it is one line in `gorevYap`.
+
+### OI-018: Rule interpretations need the designer's confirmation
+- Type: question · Severity: medium · Status: open · Opened: 2026-12-06 · Milestone: M4
+- Description: Implementing v0.3 needed eight interpretations where the GDD is silent or ambiguous (D-013).
+- Impact: Game feel, and possibly balance (block-all wins more often than in the GDD; see OI-005).
+- Next step / options: Send D-013 to the designer before the playtest.
+
+### OI-020: The UI has not been tried on real phones
+- Type: risk · Severity: high · Status: open · Opened: 2026-12-06 · Milestone: M4
+- Description: Every screen renders in tests, and a full game runs end to end on the emulator with Node clients, but nobody has played in a real browser yet. Layout, touch targets, the wake lock, iOS Safari quirks and reconnects are untested.
+- Impact: Blocking bugs may appear only on devices.
+- Next step / options: Deploy to Pages, play a full 4-player game on phones (M4), log what breaks here.
+
+### OI-021: Emulator applies our rules only in the default namespace
+- Type: tech-debt · Severity: low · Status: accepted · Opened: 2026-12-06 · Milestone: M2
+- Description: The Database emulator loads `database.rules.json` only for namespace `oltaya-gelme-234f8-default-rtdb`. A client that connects with `?ns=oltaya-gelme-234f8` gets open rules, so tests silently pass reads that production denies.
+- Impact: A rules regression could go unnoticed in a test using the wrong namespace.
+- Next step / options: Always use the `-default-rtdb` namespace (as `test/uctanuca.test.ts` and `src/ag/firebase.ts` do). Noted in technical spec §15.
+
 ## Closed
 
-*(none yet)*
+### OI-019: Realtime Database was created in test mode
+- Type: risk · Severity: high · Status: resolved · Opened: 2026-12-06 · Milestone: M2
+- Description: The database was created in test mode, which lets anyone read and write everything for 30 days.
+- Impact: The database was empty, so nothing was exposed, but anyone could have written to it.
+- Resolution: 2026-12-06: deployed `database.rules.json` (technical spec §10), tested first against the emulator. Unauthenticated reads and writes on the live database return "Permission denied".

@@ -44,28 +44,40 @@ Spec version: 0.1 (draft, 2026-12-06)
 src/
   motor/            pure rules engine — no DOM, network, clock or Math.random
     durum.ts          state types (public, private, referee-only)
-    eylem.ts          action types and validation
-    uygula.ts         (state, action, rng) -> new state
-    mesaj.ts          message builder and verdict (hüküm)
-    aksam.ts          evening draw order
-    gece.ts           night scan
-    rng.ts            mulberry32, serialisable position
-    kartlar.ts        typed loader for kartlar.json
+    eylem.ts          action types and rejection codes
+    uygula.ts         uygula(oyun, eylem, kartlar) -> new oyun | rejection; yeniOyun()
+    mesaj.ts          message builder, verdict (hüküm), Golden Rule, text rendering
+    normal.ts         restores the full state shape after a database round trip
+    rng.ts            mulberry32; the whole state is one integer
+    kartlar.ts        types for kartlar.json + id index
+    zamanlama.ts      countdown lengths
   hakem/            referee — pure apart from an injected storage adapter
-    hakemle.ts        hakemle(oyun, eylem) -> Sonuc
-    depo.ts           storage adapter interface + transaction helper
-    zaman.ts          deadline and timeout logic
+    hakem.ts          eylemiIsle(): the single entry point (validate, transaction, side effects, receipt)
+    depo.ts           storage adapter interface (Depo), receipt/lobby/meta types, veritabaninaHazirla
   ag/               Firebase client wiring
     firebase.ts       app init, emulator switch
+    firebaseConfig.ts public web config
     kimlik.ts         anonymous auth
     oda.ts            create/join/leave room, lobby
-    kanal.ts          subscriptions, send action, receipts
+    kanal.ts          subscriptions, send action, wait for receipt, server clock offset
     varlik.ts         presence (onDisconnect)
-    hostDongusu.ts    starts the referee loop when this client is hakemUid
-    depoIstemci.ts    storage adapter for the client SDK
+    zamanlayici.ts    sends sureDoldu when a deadline passes (host after 250 ms, others after 3 s)
+    kalici.ts         name/last-room storage: sessionStorage in emulator mode, else localStorage
+    depoIstemci.ts    depoOlustur(db): Depo for the client SDK
+    hakemDongusu.ts   hakemDongusu(db, kod): the referee loop, no DOM (also used by the e2e test)
+    hostDongusu.ts    hakemBaslat(kod): runs the loop on the host's device, plus wake lock
   ekran/            Preact screens and components
-  veri/             kartlar.json (copied from /veri at build time)
-  sim/              TypeScript port of the reference simulation strategies (tests/CI only)
+    Giris, Oda, Lobi, Kurulum, Sabah, Gunduz, Aksam, Gece, HaftaFisi   one file per phase
+    ortak.tsx         room context, timers, avatar, icons, toasts
+    metinler.ts       Turkish UI strings and rejection texts
+    yol.ts            hash router
+    stil.css          design tokens and styles
+    ekran.test.tsx    renders every screen for every player from bot games
+  veri/             typed import of /veri/kartlar.json (no copy)
+  sim/              bots and game driver for tests and the smoke simulation
+test/
+  kurallar.test.ts  security rules (emulator)
+  uctanuca.test.ts  four Node clients play a full game against the emulator
 functions/          (later) Cloud Functions entry + Admin SDK storage adapter
 database.rules.json
 firebase.json
@@ -75,9 +87,10 @@ The code uses the Turkish domain names from the GDD (see [decisions.md](decision
 
 ## 4. Firebase project
 
-- One project. Realtime Database instance in **`europe-west1`**. Anonymous Auth enabled; all other providers disabled.
-- Emulator ports are fixed in `firebase.json` so every team member uses the same ones.
-- `VITE_FIREBASE_*` environment variables hold the web config, and `VITE_USE_EMULATOR=1` switches the client to the emulators.
+- Project `oltaya-gelme-234f8` (Spark plan). Realtime Database instance in **`europe-west1`**, the only EU location Realtime Database offers. Anonymous Auth enabled; all other providers disabled.
+- The web config lives in [src/ag/firebaseConfig.ts](../src/ag/firebaseConfig.ts) and is committed: it is public by design, and keeping it in code avoids passing secrets to the Pages build. `VITE_USE_EMULATOR=1` switches the client to the emulators.
+- Emulator ports are fixed in `firebase.json` (Auth 9099, Database 9000, UI 4000).
+- Security rules: `database.rules.json`, deployed with `npm run deploy:rules`.
 
 ## 5. Database layout
 
@@ -129,121 +142,83 @@ Notes:
 
 ## 6. State model
 
-This is based on the GDD "Durum modeli" (state model) section, split into three parts.
+**Authoritative source: [src/motor/durum.ts](../src/motor/durum.ts).** This section summarises it. When you change the types, update this summary in the same commit.
 
-```ts
-type Evre = 'lobi' | 'kurulum' | 'sabah' | 'gunduz' | 'aksam' | 'gece' | 'bitis';
-type HesapTuru = 'eposta' | 'banka' | 'sosyal';
-type Hesap = { tur: HesapTuru; parola: 0 | 1 | 2 | 3; kilit: boolean; dustu: boolean };
+| Part | Type | Path | Holds |
+|---|---|---|---|
+| Public | `Durum` | `oyun/durum` | room settings, day and phase, countdown, index, tasks, day card, tonight's scans, players (accounts, opened Showcase items, Time, readiness, counts), evening order, the active message as everyone may see it, night result, index history, group statistics, result |
+| Private | `Ozel` | `oyun/ozel/{uid}` | password words per account, word cards, the two task cards in hand, the target's copy of the active message, the first guess, the hint for a player who was asked ("Sor"), the hidden trace revealed by Verify, guess history (for the Week Receipt) |
+| Referee-only | `HakemDurum` | `oyun/hakem` | seed and generator state, task deck, day-card deck, hijack queue, the active message's card ids and true answer |
 
-type OyuncuAcik = {                    // public part of a player
-  id: string;                          // = Firebase uid
-  ad: string; koltuk: number; karakter: string;
-  hesaplar: Hesap[]; vitrin: string[]; // opened showcase categories
-  kestirme: number; yarinEksik: number; sessizAksam: number;
-  zaman: number; hazir: boolean;       // day-phase budget and readiness
-  kelimeSayisi: number;                // count only; the words themselves are private
-};
-
-type MesajAcik = {                     // what everyone may see right now
-  no: number; hedef: string;
-  hedefli: boolean;
-  seritler?: { gonderen: string; bahane: string; istek: string }; // ids; omitted while targeted/unread
-  adim: 'kur' | 'tahmin' | 'tartisma' | 'karar' | 'mercek' | 'sonuc';
-  karar?: 'uy' | 'dogrula' | 'engelle';
-  olta?: boolean;                      // revealed only from 'mercek' on
-  soruldu?: { cevap: 'acti' | 'ulasilamadi'; benYazdim?: boolean };
-};
-
-type PublicState = {
-  surum: number; mod: 'tam' | 'ders';
-  gun: number; evre: Evre;
-  sayac?: { anahtar: string; bitis: number };   // deadline in server ms
-  endeks: number; gorev: number; gorevHedefi: number;
-  gunKarti?: string; taramalar: string[];
-  oyuncular: OyuncuAcik[];                       // in seat order
-  aksamSirasi: string[]; aktifMesaj?: MesajAcik;
-  bildirJetonu: number; gunlukYardimKullanildi: boolean;
-  sonuc?: 'kazandi' | 'kaybetti';
-  ozet?: HaftaFisi;                              // filled at 'bitis'
-};
-
-type PrivateState = {                  // per player
-  parolaKelimeleri: Record<HesapTuru, string[]>;
-  kelimeKartlari: string[];
-  eldekiGorevler: string[];            // task card ids
-  aktifMesajMetni?: { gonderen: string; bahane: string; istek: string; vitrin?: string }; // the target's own copy
-  ilkTahmin?: 'olta' | 'gercek';
-  ilkTahminGecmisi: { gun: number; dogru: boolean; tur: string }[];
-};
-
-type RefereeState = {
-  tohum: number; rngKonum: number;     // seed + generator position
-  desteler: Record<string, string[]>;  // shuffled remaining deck ids
-  torba: string[];                     // token bag
-  aktifMesajGercek?: { olta: boolean; gizliIz?: string };
-};
-```
-
-The exact fields are finished during M1. Any change here must be reflected in this section.
+Notes:
+- **Password strength** is 0..3 and a password has `parola + 1` words. Level 0 is "weak" for night scans. A character's first password word comes from their Showcase (pet, team or district), as in the GDD's character cards.
+- **Task hand:** each player holds two task cards (the current one and the next, as in the day-screen design) and draws a replacement after doing one.
+- **Message text is rendered by the referee** (placeholders filled in) and stored as `MesajMetni`. The target gets it in `ozel`. Everyone else gets it in `durum.aktifMesaj.metin` after the first guess, and never for targeted messages.
+- **Result codes:** `durum.aktifMesaj.sonuc` holds codes such as `endeks-1`, `hesapDustu:banka`, `gorev+1`, `yarinEksik`, `bedavaDogrula`, `kelime+1`. The UI turns them into Turkish sentences.
+- **Database round trip:** RTDB drops `null`, empty arrays and empty objects. Everything read back from the database goes through `normallestir()` ([src/motor/normal.ts](../src/motor/normal.ts)) before it reaches the engine or the screens.
 
 ## 7. Actions
 
-All actions have the shape `{ oyuncu, tur, veri, baglam, zaman }`. The list comes from the GDD "Eylemler" section, plus the additions marked ★.
+**Authoritative source: [src/motor/eylem.ts](../src/motor/eylem.ts).** All actions have the shape `{ oyuncu, tur, veri, baglam?, zaman }`. The list follows the GDD "Eylemler" section; additions are marked ★ and changes are listed in [decisions.md](decisions.md) D-013.
 
 | `tur` | `veri` | Valid when | Who |
 |---|---|---|---|
 | `katil` ★ | `{ad}` | stage `lobi`; sender already wrote own `uyeler` entry | joining player |
-| `ayril` ★ | — | stage `lobi` | self |
+| `ayril` ★ | — | stage `lobi`; not the host | self |
 | `koltukDiz` | `{sira: uid[]}` | `lobi` | host |
-| `karakterSec` | `{karakter}` | `lobi`, character not taken | self |
-| `ayarla` ★ | `{mod, gorunurluk, kapasite}` | `lobi` | host |
+| `karakterSec` | `{karakter \| null}` | `lobi`, character not taken | self |
+| `ayarla` ★ | `{mod?, kapasite?, sureCarpani?}` | `lobi` | host |
 | `basla` | — | `lobi`, 2..5 players, all have characters | host |
-| `gorevYap` | `{kart, yol: 'guvenli'\|'kestirme'}` | `gunduz`, enough Zaman | self |
-| `paylas` | `{kart}` | `gunduz`, task requires sharing | self |
-| `gorevDegistir` | `{kart}` | `gunduz`, task requires sharing | self |
-| `kelimeCek` | — | `gunduz`, 1 Zaman | self |
-| `parolaKoy` | `{hesap, kelimeyle: boolean}` | `gunduz` | self |
-| `kilitTak` | `{hesap}` | `gunduz` | self |
-| `yardimEt` | `{oyuncu, hesap, tur: 'kilit'\|'parola'}` | `gunduz` | self |
-| `kurtar` | `{hesap}` | `gunduz`, account fallen | self |
-| `hazirim` | — | `gunduz` | self |
-| `sesliOkudum` | — | `aksam`, step `kur` | message target |
-| `ilkTahmin` | `{deger}` | step `tahmin` | target |
-| `sor` | — | step `tartisma`, sender is the `{SAG}` player | target |
-| `cevapVer` | `{benYazdim}` | after `sor` | the asked player |
-| `karar` | `{deger}` | step `karar`, report token available for `engelle` | target |
-| `mercekAc` | — | step `mercek` | target |
-| `evreIlerlet` | — | phases the host advances (GDD "Oyun akışı") | host |
-| `sureDoldu` ★ | `{anahtar}` | `zaman >= durum.sayac.bitis` and key matches | any member |
-| `hakemDevral` ★ | — | optional; see §9 | any member |
+| `gorevYap` | `{kart, yol: 'guvenli'\|'kestirme'}` | `gunduz`, card in hand, enough Time; a sharing task opens that Showcase item | self |
+| `gorevDegistir` | `{kart}` | `gunduz`, sharing task in hand: it goes to the bottom of the deck | self |
+| `kelimeCek` | — | `gunduz`, 1 Time | self |
+| `parolaKoy` | `{hesap, kelimeyle, kelime?}` | `gunduz`; costs a word card, a free use, or 1 Time | self |
+| `kilitTak` | `{hesap}` | `gunduz`, 1 Time | self |
+| `yardimEt` | `{oyuncu, hesap, tur: 'kilit'\|'parola'}` | `gunduz`, 1 Time or a free use | self |
+| `kurtar` | `{hesap}` | `gunduz`, account fallen, 2 Time | self |
+| `hazirim` | `{deger?: boolean}` | `kurulum`, `sabah`, `gunduz`, `gece`; when all are ready the phase advances | self |
+| `ilkTahmin` | `{deger: 'olta'\|'gercek'}` | message step `tahmin` | target |
+| `kararaGec` ★ | — | step `tartisma` (end the discussion early) | target |
+| `sor` | — | step `tartisma`, not targeted, the sender is a player (`sorulabilir`), not asked yet | target |
+| `cevapVer` | `{benYazdim}` | after `sor`, if the answer card says the player picked up | the asked player |
+| `karar` | `{deger: 'uy'\|'dogrula'\|'engelle'}` | step `tartisma` or `karar`; `engelle` needs a report token | target |
+| `devam` ★ | — | step `mercek` (lens shown) → next message | target or host |
+| `evreIlerlet` | — | `kurulum`, `sabah`, `gunduz`, `gece`, or step `mercek` | host |
+| `sureDoldu` ★ | `{anahtar}` | key matches `durum.sayac.anahtar` and `zaman >= bitis` | any member |
 
-**Validation by context instead of a global version number (D-006).** Each action carries `baglam` (day, phase, message number, countdown key). The referee rejects an action if its `baglam` doesn't match the current state, or if the rules engine rejects it. It does **not** reject an action just because `durum.surum` has moved on. Otherwise, during the day phase, when everyone acts at once, most actions would be rejected for no reason.
+Evening message steps: `tahmin` (target reads and secretly guesses) → `tartisma` (discussion countdown; "Sor" possible) → `karar` (decision countdown) → `mercek` (truth revealed, result applied) → next message. Timeouts: no guess → discussion starts anyway; discussion → decision step; no decision → Verify; lens → next message.
 
-**Rejection codes** (`islenen.neden`): `odaDolu`, `yanlisEvre`, `sirasiDegil`, `yetersizZaman`, `gecersizHedef`, `jetonYok`, `eskiBaglam`, `sureDolmadi`, `yetkiYok`, `kuralDisi`.
+**Validation by context instead of a global version number (D-006).** Each action may carry `baglam` (day, phase, message number). The referee rejects an action if its `baglam` doesn't match the current state, or if the rules engine rejects it. It does **not** reject an action just because `durum.surum` has moved on. Otherwise, during the day phase, when everyone acts at once, most actions would be rejected for no reason.
+
+**Rejection codes** (`islenen.neden`): `odaDolu`, `yanlisEvre`, `sirasiDegil`, `yetersizZaman`, `gecersizHedef`, `jetonYok`, `eskiBaglam`, `sureDolmadi`, `yetkiYok`, `kuralDisi`, `bilinmeyenEylem`, `oyuncuYok`.
 
 ## 8. Referee contract
 
 ```ts
-// hakem/hakemle.ts — pure
-type Oyun = { durum: PublicState; ozel: Record<string, PrivateState>; hakem: RefereeState };
-type Sonuc =
-  | { kabul: true;  oyun: Oyun }
-  | { kabul: false; neden: RedNedeni };
-function hakemle(oyun: Oyun | null, uyeler: Record<string, Uye>, eylem: Eylem, kartlar: Kartlar): Sonuc;
+// motor/uygula.ts — pure
+type Oyun = { durum: Durum; ozel: Record<string, Ozel>; hakem: HakemDurum };
+function uygula(oyun: Oyun, eylem: Eylem, kd: KartDizini):
+  { kabul: true; oyun: Oyun } | { kabul: false; neden: RedNedeni };
 
-// hakem/depo.ts — implemented twice: client SDK now, Admin SDK later
+// hakem/depo.ts — implemented twice: client SDK now (ag/depoIstemci.ts), Admin SDK later
 interface Depo {
-  oyunuGuncelle(kod: string, f: (oyun: Oyun | null) => Oyun | undefined): Promise<{ yazildi: boolean; oyun: Oyun | null }>;
-  uyeleriOku(kod: string): Promise<Record<string, Uye>>;
+  oyunuGuncelle(kod: string, f: (ham: unknown) => unknown): Promise<{ yazildi: boolean }>;
+  metaOku(kod: string): Promise<OdaMeta | null>;
+  metaGuncelle(kod: string, alanlar: Partial<OdaMeta>): Promise<void>;
   makbuzYaz(kod: string, eylemId: string, makbuz: Makbuz): Promise<void>;
-  lobiGuncelle(kod: string, kayit: LobiKaydi | null): Promise<void>;
+  lobiYaz(kod: string, kayit: LobiKaydi | null): Promise<void>;
+  uyeSil(kod: string, uid: string): Promise<void>;
 }
-async function eylemiIsle(depo: Depo, kod: string, eylemId: string, eylem: Eylem): Promise<void>;
+
+// hakem/hakem.ts
+async function eylemiIsle(depo: Depo, kd: KartDizini, kod: string, eylemId: string, ham: unknown):
+  Promise<{ makbuz: Makbuz; oyun: Oyun | null }>;
 ```
 
+Order inside `eylemiIsle`: normalise the raw action → transaction on `oyun` (restore the shape with `normallestir`, apply `uygula`, return the new value or abort) → side effects (`meta.asama`, lobby entry, removing a member when the room is full) → write the receipt. The receipt comes **last** so that a client that sees it also sees the side effects. If the transaction function sees `null` (the local cache isn't loaded yet), it returns `null` unchanged and the database retries with the real value. An exception inside processing produces a rejection receipt with reason `hata` instead of a stuck action.
+
 - `eylemiIsle` is the **only** entry point the host loop (now) and the Cloud Function (later) call.
-- It must be **idempotent**: if `islenen/{eylemId}` already exists, it returns without doing anything. Cloud Function triggers can fire more than once.
+- It must be **idempotent**. The client loop (`hakemDongusu`) skips actions that already have a receipt in `islenen`; the server version must check the same before calling it, because Cloud Function triggers can fire more than once.
 - The host loop processes actions in push-key order, one at a time. The server version may run them concurrently, and the transaction keeps that safe.
 - When a client becomes referee (on room creation, page reload or takeover), it first processes every action in `eylemler` that has no receipt yet.
 
@@ -251,16 +226,17 @@ async function eylemiIsle(depo: Depo, kod: string, eylemId: string, eylem: Eylem
 
 - The host client asks for a Screen Wake Lock during the game, and the lobby shows the warning "keep this tab open".
 - If the host reloads, it resumes as referee: the uid is the same, and §8 catch-up processing runs.
-- **Optional (stretch goal for the midterm):** `hakemDevral` (referee takeover). Security rules let a member set `meta.hakemUid` to their own uid if the current referee's `uyeler/{hakemUid}/bagli` is `false` and `sonGorulme` is more than 30 s in the past. The next player in seat order tries first; the others wait an extra 10 s per seat before trying.
+- **Cut for the midterm (D-012), kept here for later:** `hakemDevral` (referee takeover). Security rules let a member set `meta.hakemUid` to their own uid if the current referee's `uyeler/{hakemUid}/bagli` is `false` and `sonGorulme` is more than 30 s in the past. The next player in seat order tries first; the others wait an extra 10 s per seat before trying.
 
 ## 10. Security rules (outline)
 
-`database.rules.json` must implement the following. It is tested with `@firebase/rules-unit-testing`.
+Implemented in `database.rules.json` and tested in [test/kurallar.test.ts](../test/kurallar.test.ts) (`npm run test:rules`, 17 tests against the Database emulator). Everything not listed is denied, including reading the root or `odalar`. Write rules also validate field names and types for `lobi`, `meta` and `uyeler`.
 
 | Path | Read | Write |
 |---|---|---|
 | `lobi` | any signed-in user | `auth.uid == odalar/{kod}/meta/hakemUid` |
-| `odalar/{kod}/meta` | any signed-in user (needed to join by code) | create: when it doesn't exist yet and `olusturan == auth.uid`; update: only `hakemUid` (and `hakemDevral` per §9) |
+| `odalar/{kod}` (whole room) | — | delete only, by `hakemUid` |
+| `odalar/{kod}/meta` | any signed-in user (needed to join by code) | create: when it doesn't exist yet and `olusturan == hakemUid == auth.uid`; update: only `hakemUid` |
 | `odalar/{kod}/uyeler/{uid}` | members | `auth.uid == $uid` (create requires `meta/asama == 'lobi'`); `hakemUid` may delete (room full, kick) |
 | `odalar/{kod}/eylemler/{id}` | `hakemUid` | create only (no update/delete), `oyuncu == auth.uid`, writer is a member, `zaman == now`, payload ≤ 2 KB |
 | `odalar/{kod}/islenen` | members | `hakemUid` |
@@ -309,10 +285,12 @@ These follow GDD "Ekranlar" and the [design handoff notes](design_handoff.md):
 |---|---|---|
 | Engine unit | Every action, valid and invalid | Vitest |
 | Determinism | Same seed and actions → same final state (deep equal) | Vitest |
-| Simulation parity | Win rate per strategy over 1,000 games within 3 points of `referans/sim.py` | Vitest + `src/sim/`, run in CI |
+| Smoke simulation (midterm, D-012) | Random bots finish many games without breaking invariants; careful/obey/verify/block bots report win rates | Vitest + `src/sim/` |
+| Simulation parity (deferred, OI-005) | Win rate per strategy over 1,000 games within 3 points of `referans/sim.py` | Vitest + `src/sim/` |
 | Referee | `eylemiIsle` with an in-memory `Depo`: idempotency, receipts, catch-up | Vitest |
 | Security rules | The table in §10, including negative cases | `@firebase/rules-unit-testing` + emulator |
-| Integration | Five simulated clients play a full game against the emulator | Vitest + emulator |
+| Integration | Four Node clients play a full game against the emulator (`test/uctanuca.test.ts`). The test must use the namespace `oltaya-gelme-234f8-default-rtdb`: the emulator applies our rules only there | Vitest + emulator (`npm run test:rules`) |
+| Screens | Every phase screen renders for every player, from states of three bot games (`src/ekran/ekran.test.tsx`, server-side rendering) | Vitest + preact-render-to-string |
 | Device | iOS Safari, Android Chrome, one low-end Android; campus Wi-Fi; host tab backgrounded | Manual checklist |
 
 ## 16. Non-functional requirements
