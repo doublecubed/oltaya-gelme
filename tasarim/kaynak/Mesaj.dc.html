@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gelen mesaj ve ilk tahmin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{height:42px;border-radius:5px;background:#FFFFFF;box-shadow:0 1px 0 #898A8D;display:flex;align-items:center;justify-content:center;font-size:22px;color:#000}
+.kd{height:42px;border-radius:5px;background:#ABB0BA;box-shadow:0 1px 0 #898A8D;display:flex;align-items:center;justify-content:center;font-size:15px;color:#000}
+</style>
+</helmet>
+<div style="width: 414px; height: 868px; box-sizing: border-box; padding: 12px; border-radius: 64px; background: #1B1B1D; font-family: Inter, -apple-system, sans-serif">
+<div style="position: relative; width: 390px; height: 844px; border-radius: 52px; overflow: hidden; background: #FFFFFF; color: #000000; display: flex; flex-direction: column">
+
+  <div style="height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 44px">
+    <span style="font-weight: 600; font-size: 16px">18:46</span>
+    <span style="display: flex; gap: 6px; align-items: center; color: #000">
+      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.3 1.3a4.6 4.6 0 0 0-6.6 0z"/><path d="M1.1 4.5a9.8 9.8 0 0 1 13.8 0l-1.3 1.3a8 8 0 0 0-11.2 0z"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/><rect x="24.5" y="4.5" width="1.5" height="4" rx="0.7" fill="currentColor" opacity="0.4"/></svg>
+    </span>
+  </div>
+  <div style="position: absolute; top: 11px; left: 100px; width: 190px; height: 36px; border-radius: 20px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; box-sizing: border-box; font-size: 12px; font-weight: 600">
+    <span style="display: flex; align-items: center; gap: 5px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#B9A9D0" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v11a4 4 0 1 1-4-4"/></svg>Endeks 7</span>
+    <span style="color: #E9C46A">Gün 3</span>
+  </div>
+
+  <div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 16px 10px; position: relative; background: #F7F7F8; border-bottom: 0.5px solid #C6C6C8">
+    <span style="position: absolute; left: 14px; top: 26px; display: flex; align-items: center; gap: 2px; color: #007AFF">
+      <svg width="13" height="22" viewBox="0 0 13 22" aria-hidden="true" fill="none" stroke="#007AFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 2 11l9 9"/></svg>
+      <span style="min-width: 20px; height: 20px; border-radius: 10px; background: #007AFF; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span>
+    </span>
+    <span style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(#A5ABB8, #858994); display: flex; align-items: flex-end; justify-content: center; overflow: hidden">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" fill="#FFFFFF"><circle cx="22" cy="16" r="9"/><path d="M4 44c2-10 9-15 18-15s16 5 18 15z"/></svg>
+    </span>
+    <span style="font-size: 12px; display: flex; align-items: center; gap: 3px">e-Devlet Destek <svg width="6" height="10" viewBox="0 0 6 10" aria-hidden="true" fill="none" stroke="#8E8E93" stroke-width="1.5"><path d="m1 1 4 4-4 4"/></svg></span>
+    <span style="font-size: 11px; color: #8E8E93">+90 850 304 •• •• · kayıtlı değil</span>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 14px 12px 10px; min-height: 0">
+    <div style="text-align: center; font-size: 12px; color: #8E8E93; line-height: 1.35; margin-bottom: 10px">Kısa Mesaj<br>Bugün 18:46</div>
+    <div style="align-self: flex-start; max-width: 272px; background: #E9E9EB; border-radius: 18px; padding: 8px 13px; font-size: 17px; line-height: 1.3">Hesabınızda şüpheli bir giriş var. 30 dakika içinde işlem yapmazsanız hesabınız kapatılacak.</div>
+    <div style="align-self: flex-start; max-width: 272px; background: #E9E9EB; border-radius: 18px 18px 18px 4px; padding: 8px 13px; font-size: 17px; line-height: 1.3">Hesabınızı doğrulamak için size gelen 6 haneli kodu bu numaraya yazın.</div>
+    <div style="margin-top: auto; align-self: center; font-size: 12px; color: #8E8E93; text-align: center; line-height: 1.4">Mesajı masaya sesli oku.<br>Sonra klavyenin üstünden ilk tahminini seç.</div>
+  </div>
+
+  <div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px 8px">
+    <span style="width: 34px; height: 34px; border-radius: 50%; background: #EDEDF0; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg></span>
+    <span style="flex: 1; height: 34px; border-radius: 17px; border: 1px solid #C6C6C8; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 16px; color: #A2A2A7">Kısa Mesaj <svg width="12" height="17" viewBox="0 0 12 17" aria-hidden="true" fill="none" stroke="#A2A2A7" stroke-width="1.6"><rect x="3" y="1" width="6" height="10" rx="3"/><path d="M1 8a5 5 0 0 0 10 0M6 13v3" stroke-linecap="round"/></svg></span>
+  </div>
+
+  <div style="flex: none; background: #D1D3D9; padding: 0 3px 34px; display: flex; flex-direction: column; gap: 11px">
+    <div style="height: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 16px">
+      <span style="color: #6B6D73; font-size: 13px; border-right: 1px solid #B3B6BE">İlk tahminin</span>
+      <button style="height: 40px; border: 0; background: transparent; font: 600 17px Inter, sans-serif; color: #C8283A; border-right: 1px solid #B3B6BE; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C8283A" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v11a4 4 0 1 1-4-4"/></svg>Olta</button>
+      <button style="height: 40px; border: 0; background: transparent; font: 600 17px Inter, sans-serif; color: #1F6A3A; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1F6A3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Gerçek</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px" aria-hidden="true">
+      <span class="k">q</span><span class="k">w</span><span class="k">e</span><span class="k">r</span><span class="k">t</span><span class="k">y</span><span class="k">u</span><span class="k">ı</span><span class="k">o</span><span class="k">p</span><span class="k">ğ</span><span class="k">ü</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 5px; padding: 0 14px" aria-hidden="true">
+      <span class="k">a</span><span class="k">s</span><span class="k">d</span><span class="k">f</span><span class="k">g</span><span class="k">h</span><span class="k">j</span><span class="k">k</span><span class="k">l</span><span class="k">ş</span><span class="k">i</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 44px repeat(9, minmax(0, 1fr)) 44px; gap: 5px" aria-hidden="true">
+      <span class="kd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 3 12h5v8h8v-8h5z"/></svg></span>
+      <span class="k">z</span><span class="k">x</span><span class="k">c</span><span class="k">v</span><span class="k">b</span><span class="k">n</span><span class="k">m</span><span class="k">ö</span><span class="k">ç</span>
+      <span class="kd"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M7 1h13v14H7L1 8z"/><path d="m11 5 6 6M17 5l-6 6" stroke-linecap="round"/></svg></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; gap: 5px" aria-hidden="true">
+      <span class="kd">123</span><span class="k" style="font-size: 15px">boşluk</span><span class="kd">gönder</span>
+    </div>
+  </div>
+  <div style="position: absolute; bottom: 8px; left: 128px; width: 134px; height: 5px; border-radius: 3px; background: #000000"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":414,"height":868}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

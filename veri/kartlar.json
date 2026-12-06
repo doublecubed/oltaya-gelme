@@ -1,0 +1,1958 @@
+{
+ "surum": "0.3.0",
+ "dil": "tr",
+ "aciklama": "Oltaya Gelme! v0.3 bütün kart içerikleri. Hüküm: istek.tablo[gonderen.sinif]; \"say\" ise gonderen.zayif + bahane.zayif + istek.kanca >= 2 olta demektir.",
+ "sinif_adlari": {
+  "kurum_k": "Kurum, kayıtlı",
+  "kurum_t": "Kurum taklidi",
+  "bilinmeyen": "Bilinmeyen",
+  "tanidik_k": "Tanıdık, kayıtlı numara",
+  "tanidik_y": "Tanıdık, yeni numara"
+ },
+ "gonderen": [
+  {
+   "id": "G01",
+   "sinif": "kurum_k",
+   "kanal": "sms",
+   "ad": "e-Devlet",
+   "alt": "SMS başlığı: e-DEVLET · kayıtlı",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G02",
+   "sinif": "kurum_k",
+   "kanal": "sms",
+   "ad": "İBB Beyaz Masa",
+   "alt": "153 · kayıtlı",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G03",
+   "sinif": "kurum_k",
+   "kanal": "sms",
+   "ad": "Bankan",
+   "alt": "SMS başlığı: BANKAN · kayıtlı",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G04",
+   "sinif": "kurum_k",
+   "kanal": "sms",
+   "ad": "MHRS",
+   "alt": "SMS başlığı: MHRS · kayıtlı",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G05",
+   "sinif": "kurum_k",
+   "kanal": "sms",
+   "ad": "Kargo firması",
+   "alt": "SMS başlığı: KARGO · kayıtlı",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G06",
+   "sinif": "kurum_k",
+   "kanal": "bildirim",
+   "ad": "e-Okul VBS",
+   "alt": "Uygulama bildirimi",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G07",
+   "sinif": "kurum_t",
+   "kanal": "sms",
+   "ad": "e-Devlet Destek",
+   "alt": "+90 850 304 •• •• · kayıtlı değil",
+   "uygun": "kurum",
+   "zayif": 1
+  },
+  {
+   "id": "G08",
+   "sinif": "kurum_t",
+   "kanal": "sms",
+   "ad": "IBB-Mezarlik",
+   "alt": "Bilinmeyen SMS başlığı",
+   "uygun": "kurum",
+   "zayif": 1
+  },
+  {
+   "id": "G09",
+   "sinif": "kurum_t",
+   "kanal": "arama",
+   "ad": "Banka Güvenlik Birimi",
+   "alt": "0212 9•• •• •• · kayıtlı değil",
+   "uygun": "kurum",
+   "zayif": 1
+  },
+  {
+   "id": "G10",
+   "sinif": "kurum_k",
+   "kanal": "eposta",
+   "ad": "Kargo firması",
+   "alt": "bildirim@kargofirmasi.com.tr · daha önce yazıştığın adres",
+   "uygun": "kurum",
+   "zayif": 0
+  },
+  {
+   "id": "G11",
+   "sinif": "kurum_t",
+   "kanal": "qr",
+   "ad": "İSPARK Ödeme",
+   "alt": "Otopark direğine yapıştırılmış QR etiketi",
+   "uygun": "kurum",
+   "zayif": 1
+  },
+  {
+   "id": "G12",
+   "sinif": "bilinmeyen",
+   "kanal": "whatsapp",
+   "ad": "+90 5•• ••• •• ••",
+   "alt": "Kayıtlı değil, profil fotoğrafı yok",
+   "uygun": "hepsi",
+   "zayif": 1
+  },
+  {
+   "id": "G13",
+   "sinif": "bilinmeyen",
+   "kanal": "whatsapp",
+   "ad": "+44 7••• ••••••",
+   "alt": "Yurt dışı numara",
+   "uygun": "hepsi",
+   "zayif": 1
+  },
+  {
+   "id": "G14",
+   "sinif": "tanidik_k",
+   "kanal": "instagram",
+   "ad": "{SAG}",
+   "alt": "Yıllardır takip ettiğin hesap",
+   "uygun": "kisi",
+   "zayif": 0
+  },
+  {
+   "id": "G15",
+   "sinif": "bilinmeyen",
+   "kanal": "arama",
+   "ad": "\"Savcılıktan arıyorum\"",
+   "alt": "Gizli numara",
+   "uygun": "kurum",
+   "zayif": 1
+  },
+  {
+   "id": "G16",
+   "sinif": "bilinmeyen",
+   "kanal": "sms",
+   "ad": "Kurye",
+   "alt": "+90 5•• ••• •• •• · kayıtlı değil",
+   "uygun": "hepsi",
+   "zayif": 1
+  },
+  {
+   "id": "G17",
+   "sinif": "tanidik_k",
+   "kanal": "whatsapp",
+   "ad": "{SAG}",
+   "alt": "Kayıtlı numara",
+   "uygun": "kisi",
+   "zayif": 0
+  },
+  {
+   "id": "G18",
+   "sinif": "tanidik_k",
+   "kanal": "whatsapp",
+   "ad": "{SAG}",
+   "alt": "Kayıtlı numara",
+   "uygun": "kisi",
+   "zayif": 0
+  },
+  {
+   "id": "G19",
+   "sinif": "tanidik_k",
+   "kanal": "whatsapp",
+   "ad": "{SAG}",
+   "alt": "Kayıtlı numara · aile grubundan",
+   "uygun": "kisi",
+   "zayif": 0
+  },
+  {
+   "id": "G20",
+   "sinif": "tanidik_k",
+   "kanal": "sms",
+   "ad": "{SAG}",
+   "alt": "Kayıtlı numara",
+   "uygun": "kisi",
+   "zayif": 0
+  },
+  {
+   "id": "G21",
+   "sinif": "tanidik_y",
+   "kanal": "whatsapp",
+   "ad": "{SAG}",
+   "alt": "\"Yeni numaram bu\" · kayıtlı değil",
+   "uygun": "kisi",
+   "zayif": 1
+  },
+  {
+   "id": "G22",
+   "sinif": "tanidik_y",
+   "kanal": "whatsapp",
+   "ad": "{SAG}",
+   "alt": "Arkadaşının telefonundan yazıyor",
+   "uygun": "kisi",
+   "zayif": 1
+  },
+  {
+   "id": "G23",
+   "sinif": "tanidik_y",
+   "kanal": "instagram",
+   "ad": "{SAG}",
+   "alt": "Yeni açılmış hesap, aynı fotoğraf",
+   "uygun": "kisi",
+   "zayif": 1
+  },
+  {
+   "id": "G24",
+   "sinif": "tanidik_y",
+   "kanal": "arama",
+   "ad": "{SAG}",
+   "alt": "İş yerinin telefonundan arıyor",
+   "uygun": "kisi",
+   "zayif": 1
+  }
+ ],
+ "bahane": [
+  {
+   "id": "B01",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Hesabınızda şüpheli bir giriş var. 30 dakika içinde işlem yapmazsanız hesabınız kapatılacak.",
+   "tema": null
+  },
+  {
+   "id": "B02",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "acele",
+   "hitap": "semt",
+   "metin_hedefli": "{VITRIN} adresinize gelen kargonuz adres eksikliği nedeniyle iade ediliyor. Bugün son gün.",
+   "metin": "Kargonuz adres eksikliği nedeniyle iade ediliyor. Bugün son gün.",
+   "tema": null
+  },
+  {
+   "id": "B03",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Mezarlık yer tahsis bedeliniz gecikmede, ödenmezse kayıt iptal edilecek.",
+   "tema": null
+  },
+  {
+   "id": "B04",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "fazla_iyi",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Kartınıza 2.750 TL iade tanımlandı. Bugün onaylamazsanız iptal olacak.",
+   "tema": null
+  },
+  {
+   "id": "B05",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Adınıza açılan bir hesap dolandırıcılık soruşturmasında kullanılmış.",
+   "tema": null
+  },
+  {
+   "id": "B06",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Trafik cezanız ödenmezse ehliyetiniz askıya alınacak.",
+   "tema": null
+  },
+  {
+   "id": "B07",
+   "uygun": "hepsi",
+   "zayif": 1,
+   "zayif_tur": "fazla_iyi",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Tebrikler! Çekilişte son model telefon kazandınız.",
+   "tema": null
+  },
+  {
+   "id": "B08",
+   "uygun": "kisi",
+   "zayif": 1,
+   "zayif_tur": "acele",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Telefonum suya düştü, çok acil bir şey lazım.",
+   "tema": null
+  },
+  {
+   "id": "B09",
+   "uygun": "kisi",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Kaza geçirdim, hastanedeyim. Kimseye söyleme, merak etmesinler.",
+   "tema": null
+  },
+  {
+   "id": "B10",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "fazla_iyi",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Mavi tık başvurunuz onaylandı, son bir adım kaldı.",
+   "tema": null
+  },
+  {
+   "id": "B11",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "acele",
+   "hitap": "okul",
+   "metin_hedefli": "{VITRIN} velilerinin dikkatine: servis ücreti bugün yatmazsa öğrenci servise alınmayacak.",
+   "metin": "Sayın velimiz: servis ücreti bugün yatmazsa öğrenci servise alınmayacak.",
+   "tema": null
+  },
+  {
+   "id": "B12",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": "semt",
+   "metin_hedefli": "{VITRIN} bölgesindeki abonelerimize: borcunuz nedeniyle suyunuz yarın kesilecek.",
+   "metin": "Sayın abonemiz: borcunuz nedeniyle suyunuz yarın kesilecek.",
+   "tema": null
+  },
+  {
+   "id": "B13",
+   "uygun": "hepsi",
+   "zayif": 1,
+   "zayif_tur": "fazla_iyi",
+   "hitap": "takim",
+   "metin_hedefli": "{VITRIN} taraftarına özel: derbi bileti yarı fiyatına, yalnızca bir saat!",
+   "metin": "Taraftara özel: derbi bileti yarı fiyatına, yalnızca bir saat!",
+   "tema": null
+  },
+  {
+   "id": "B14",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "fazla_iyi",
+   "hitap": "dogum_gunu",
+   "metin_hedefli": "Doğum gününüz {VITRIN} için size 500 TL hediye çeki tanımlandı, bugün son gün.",
+   "metin": "Size özel 500 TL hediye çeki tanımlandı, bugün son gün.",
+   "tema": null
+  },
+  {
+   "id": "B15",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "semt",
+   "metin_hedefli": "{VITRIN} Devlet Hastanesi randevunuz yarın saat 10.30’da.",
+   "metin": "Hastane randevunuz yarın saat 10.30’da.",
+   "tema": null
+  },
+  {
+   "id": "B16",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "semt",
+   "metin_hedefli": "{VITRIN} adresinize gelecek siparişiniz kargoya verildi.",
+   "metin": "Siparişiniz kargoya verildi.",
+   "tema": null
+  },
+  {
+   "id": "B17",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Aylık hesap özetiniz hazır.",
+   "tema": null
+  },
+  {
+   "id": "B18",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Yarın 09.00-17.00 arasında planlı su kesintisi var.",
+   "tema": null
+  },
+  {
+   "id": "B19",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "İstanbulkart’ınıza otomatik yükleme yapıldı.",
+   "tema": null
+  },
+  {
+   "id": "B20",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Şifre değiştirme talebiniz alındı. Siz yapmadıysanız bize bildirin.",
+   "tema": null
+  },
+  {
+   "id": "B21",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Anneciğim, akşama size geliyoruz.",
+   "tema": null
+  },
+  {
+   "id": "B22",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Markete uğradım, fişi atıyorum.",
+   "tema": null
+  },
+  {
+   "id": "B23",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Bayramda Kadıköy’de buluşalım mı?",
+   "tema": null
+  },
+  {
+   "id": "B24",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Telefonumu değiştirdim, bu numarayı da kaydet.",
+   "tema": null
+  },
+  {
+   "id": "B25",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "is_yeri",
+   "metin_hedefli": "{VITRIN} ekibi olarak doğum günü sürprizi için para topluyoruz.",
+   "metin": "Doğum günü sürprizi için para topluyoruz.",
+   "tema": null
+  },
+  {
+   "id": "B26",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Dükkâna yeni mal geldi, bir uğra.",
+   "tema": null
+  },
+  {
+   "id": "B27",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "okul",
+   "metin_hedefli": "{VITRIN} veli toplantısı perşembe 18.00’de.",
+   "metin": "Veli toplantısı perşembe 18.00’de.",
+   "tema": null
+  },
+  {
+   "id": "B28",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "is_yeri",
+   "metin_hedefli": "{VITRIN} servisi bugün erken kalkıyor.",
+   "metin": "Servis bugün erken kalkıyor.",
+   "tema": null
+  },
+  {
+   "id": "B29",
+   "uygun": "kisi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "evcil",
+   "metin_hedefli": "{VITRIN} için aşı randevusunu aldım.",
+   "metin": "Kedinin aşı randevusunu aldım.",
+   "tema": null
+  },
+  {
+   "id": "B30",
+   "uygun": "hepsi",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": "semt",
+   "metin_hedefli": "{VITRIN} muhtarlığından duyuru: yarın mahallede ilaçlama var.",
+   "metin": "Muhtarlıktan duyuru: yarın mahallede ilaçlama var.",
+   "tema": null
+  }
+ ],
+ "istek": [
+  {
+   "id": "I01",
+   "tur": "kod",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Hesabınızı doğrulamak için size gelen 6 haneli kodu bu numaraya yazın.",
+   "kanca": 2,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I02",
+   "tur": "kod",
+   "uygun": "kisi",
+   "hesap": "sosyal",
+   "metin": "Sana bir kod gelecek, yanlışlıkla senin numaranı yazdım. Bana söyler misin?",
+   "kanca": 2,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I03",
+   "tur": "kod",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "İadenin yatması için gelen onay kodunu temsilcimize söyleyin.",
+   "kanca": 2,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I04",
+   "tur": "kod",
+   "uygun": "hepsi",
+   "hesap": "sosyal",
+   "metin": "Ödülünüzü almak için gelen kodu bize iletin.",
+   "kanca": 2,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I05",
+   "tur": "para",
+   "uygun": "kisi",
+   "hesap": "banka",
+   "metin": "Şu IBAN’a 4.500 TL atar mısın? Akşam sana veririm.",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I06",
+   "tur": "para",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Güvenliğiniz için birikiminizi “güvenli hesaba” aktarmanız gerekiyor.",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I07",
+   "tur": "para",
+   "uygun": "kisi",
+   "hesap": "banka",
+   "metin": "Market parasını bana IBAN’dan gönderir misin?",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I08",
+   "tur": "para",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Altınlarınızı korumaya almak için görevli memura teslim edin.",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I09",
+   "tur": "para",
+   "uygun": "kisi",
+   "hesap": "banka",
+   "metin": "Hediye için 200 TL topluyoruz, payını şu hesaba atar mısın?",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I10",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Ödeme için bağlantıya dokunun: bit.ly/odeme-24",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "gizli_iz": {
+    "gorunen": "bit.ly/odeme-24",
+    "dogrulaninca": "ispark-odeme.net"
+   }
+  },
+  {
+   "id": "I11",
+   "tur": "link_taklit",
+   "uygun": "kisi",
+   "hesap": "sosyal",
+   "metin": "Fotoğraflara buradan bak: tinyurl.com/aile-foto",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "gizli_iz": {
+    "gorunen": "tinyurl.com/aile-foto",
+    "dogrulaninca": "instagram-giris.co"
+   }
+  },
+  {
+   "id": "I12",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Başvurunuzu tamamlayın: e-devlet-destek.com",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I13",
+   "tur": "link",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Sonucu görmek için: www.turkiye.gov.tr",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I14",
+   "tur": "link",
+   "uygun": "kisi",
+   "hesap": "sosyal",
+   "metin": "Tarifi buraya kaydettim: youtube.com/watch?v=…",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I15",
+   "tur": "link",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Ayrıntılar için: www.istanbulkart.istanbul",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I16",
+   "tur": "bilgi",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Kaydınızı güncellemek için T.C. kimlik numaranızı ve doğum tarihinizi yazın.",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "say",
+    "bilinmeyen": "say",
+    "tanidik_k": "say",
+    "tanidik_y": "say"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I17",
+   "tur": "bilgi",
+   "uygun": "hepsi",
+   "hesap": "eposta",
+   "metin": "Açık adresinizi teyit eder misiniz?",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "say",
+    "bilinmeyen": "say",
+    "tanidik_k": "say",
+    "tanidik_y": "say"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I18",
+   "tur": "uygulama",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Bu mesajdaki bağlantıya dokunmayın; işlemi bankanızın kendi uygulamasından kontrol edin.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "gercek",
+    "kurum_t": "gercek",
+    "bilinmeyen": "gercek",
+    "tanidik_k": "gercek",
+    "tanidik_y": "gercek"
+   },
+   "kalkan": true
+  },
+  {
+   "id": "I19",
+   "tur": "uygulama",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Ayrıntıları e-Devlet uygulamanızda, Bildirimler bölümünde görebilirsiniz.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "gercek",
+    "kurum_t": "gercek",
+    "bilinmeyen": "gercek",
+    "tanidik_k": "gercek",
+    "tanidik_y": "gercek"
+   },
+   "kalkan": true
+  },
+  {
+   "id": "I20",
+   "tur": "uygulama",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Kargo durumunu kendi kargo uygulamanızdan takip edebilirsiniz.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "gercek",
+    "kurum_t": "gercek",
+    "bilinmeyen": "gercek",
+    "tanidik_k": "gercek",
+    "tanidik_y": "gercek"
+   },
+   "kalkan": true
+  },
+  {
+   "id": "I21",
+   "tur": "uygulama",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Randevu ayrıntılarınız e-Nabız uygulamanızda.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "gercek",
+    "kurum_t": "gercek",
+    "bilinmeyen": "gercek",
+    "tanidik_k": "gercek",
+    "tanidik_y": "gercek"
+   },
+   "kalkan": true
+  },
+  {
+   "id": "I22",
+   "tur": "zararsiz",
+   "uygun": "kisi",
+   "hesap": "sosyal",
+   "metin": "Görüşürüz, kendine iyi bak.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "say",
+    "bilinmeyen": "say",
+    "tanidik_k": "say",
+    "tanidik_y": "say"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I23",
+   "tur": "zararsiz",
+   "uygun": "hepsi",
+   "hesap": "eposta",
+   "metin": "Bilginize sunarız.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "say",
+    "bilinmeyen": "say",
+    "tanidik_k": "say",
+    "tanidik_y": "say"
+   },
+   "kalkan": false
+  },
+  {
+   "id": "I24",
+   "tur": "zararsiz",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Bu bir bilgilendirme mesajıdır, işlem yapmanız gerekmez.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "say",
+    "kurum_t": "say",
+    "bilinmeyen": "say",
+    "tanidik_k": "say",
+    "tanidik_y": "say"
+   },
+   "kalkan": false
+  }
+ ],
+ "temalar": [
+  {
+   "id": "T1",
+   "ad": "İndirim Haftası",
+   "kaynak": "İPA 2026: İstanbulluların %55,6’sı son 3 ayda internetten alışveriş yaptı",
+   "bahane": [
+    {
+     "id": "T1B1",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "acele",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Sepetinizdeki ürün %70 indirimde, stokta 3 adet kaldı!",
+     "tema": "T1"
+    },
+    {
+     "id": "T1B2",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "fazla_iyi",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Kara Cuma’ya özel: kayıtlı kartınızla tek tıkla ödeyin.",
+     "tema": "T1"
+    },
+    {
+     "id": "T1B3",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "korku",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Siparişiniz gümrükte bekliyor, vergi ödenmezse iade edilecek.",
+     "tema": "T1"
+    },
+    {
+     "id": "T1B4",
+     "uygun": "kurum",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Siparişiniz yola çıktı, yarın teslim edilecek.",
+     "tema": "T1"
+    },
+    {
+     "id": "T1B5",
+     "uygun": "kurum",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "İade talebiniz onaylandı, tutar 3 iş günü içinde hesabınızda.",
+     "tema": "T1"
+    },
+    {
+     "id": "T1B6",
+     "uygun": "kurum",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": "semt",
+     "metin_hedefli": "{VITRIN} şubemizde indirim başladı.",
+     "metin": "Size en yakın şubemizde indirim başladı.",
+     "tema": "T1"
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "ad": "Okul Açılışı",
+   "kaynak": "TÜİK 2026: 25-34 yaşta e-Devlet kullanımı %93,0",
+   "bahane": [
+    {
+     "id": "T2B1",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "acele",
+     "hitap": "okul",
+     "metin_hedefli": "{VITRIN} kayıt yenileme ücreti bugün yatırılmalı.",
+     "metin": "Kayıt yenileme ücreti bugün yatırılmalı.",
+     "tema": "T2"
+    },
+    {
+     "id": "T2B2",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "fazla_iyi",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Burs başvurunuz kabul edildi, son bir adım kaldı.",
+     "tema": "T2"
+    },
+    {
+     "id": "T2B3",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "acele",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Kitap setiniz hazır, kapıda ödemeli gönderim için bugün son gün.",
+     "tema": "T2"
+    },
+    {
+     "id": "T2B4",
+     "uygun": "kurum",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Ders programı e-Okul’da yayımlandı.",
+     "tema": "T2"
+    },
+    {
+     "id": "T2B5",
+     "uygun": "kisi",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Okul önlüklerini birlikte alalım mı?",
+     "tema": "T2"
+    },
+    {
+     "id": "T2B6",
+     "uygun": "kurum",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Servis güzergâhı değişti, yeni kalkış saati 07.15.",
+     "tema": "T2"
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "ad": "Bayram Haftası",
+   "kaynak": "Bayram öncesi bilet ve bağış dolandırıcılığı haberleri",
+   "bahane": [
+    {
+     "id": "T3B1",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "fazla_iyi",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Bayram ikramiyeniz hesabınıza yatırılmak üzere bekliyor.",
+     "tema": "T3"
+    },
+    {
+     "id": "T3B2",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "acele",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Otobüs biletinde son 2 koltuk kaldı, hemen alın!",
+     "tema": "T3"
+    },
+    {
+     "id": "T3B3",
+     "uygun": "kurum",
+     "zayif": 1,
+     "zayif_tur": "acele",
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Bağışınız için son gün bugün.",
+     "tema": "T3"
+    },
+    {
+     "id": "T3B4",
+     "uygun": "kisi",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Bayramda annemlere gidiyoruz, siz de gelin.",
+     "tema": "T3"
+    },
+    {
+     "id": "T3B5",
+     "uygun": "kurum",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": null,
+     "metin_hedefli": null,
+     "metin": "Bayram boyunca toplu taşıma ücretsiz.",
+     "tema": "T3"
+    },
+    {
+     "id": "T3B6",
+     "uygun": "kisi",
+     "zayif": 0,
+     "zayif_tur": null,
+     "hitap": "is_yeri",
+     "metin_hedefli": "{VITRIN} bayramda kapalı olacak.",
+     "metin": "Dükkân bayramda kapalı olacak.",
+     "tema": "T3"
+    }
+   ]
+  }
+ ],
+ "gorev": [
+  {
+   "id": "K01",
+   "ad": "Elektrik faturasını öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K02",
+   "ad": "İstanbulkart’a bakiye yükle",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K03",
+   "ad": "MHRS’den randevu al",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K04",
+   "ad": "Kargonu takip et",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K05",
+   "ad": "e-Devlet’ten belge indir",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K06",
+   "ad": "Okul gezi formunu doldur",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K07",
+   "ad": "Market siparişi ver",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K08",
+   "ad": "Kirayı öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K09",
+   "ad": "Aile fotoğraflarını yedekle",
+   "hesap": "sosyal",
+   "paylasim": null,
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K10",
+   "ad": "Telefon faturasını öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K11",
+   "ad": "Mahalle grubuna katıl",
+   "hesap": "sosyal",
+   "paylasim": "semt",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K12",
+   "ad": "Doğum günü fotoğrafını paylaş",
+   "hesap": "sosyal",
+   "paylasim": "dogum_gunu",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K13",
+   "ad": "Karne fotoğrafını paylaş",
+   "hesap": "sosyal",
+   "paylasim": "okul",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K14",
+   "ad": "Dükkânın konumunu paylaş",
+   "hesap": "sosyal",
+   "paylasim": "is_yeri",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K15",
+   "ad": "Maçtan selfie paylaş",
+   "hesap": "sosyal",
+   "paylasim": "takim",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K16",
+   "ad": "Kedinin fotoğrafını paylaş",
+   "hesap": "sosyal",
+   "paylasim": "evcil",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K17",
+   "ad": "Yeni adresini kargo sitesine kaydet",
+   "hesap": "eposta",
+   "paylasim": "semt",
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K18",
+   "ad": "İş yerini profiline ekle",
+   "hesap": "sosyal",
+   "paylasim": "is_yeri",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K19",
+   "ad": "Okul veli grubuna katıl",
+   "hesap": "sosyal",
+   "paylasim": "okul",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K20",
+   "ad": "Taraftar grubuna katıl",
+   "hesap": "sosyal",
+   "paylasim": "takim",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K21",
+   "ad": "Doğum günü indirimine kaydol",
+   "hesap": "eposta",
+   "paylasim": "dogum_gunu",
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K22",
+   "ad": "Veteriner randevusu al",
+   "hesap": "eposta",
+   "paylasim": "evcil",
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K23",
+   "ad": "Bayram için otobüs bileti al",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K24",
+   "ad": "Apartman aidatını öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K25",
+   "ad": "Spor salonu üyeliğini yenile",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K26",
+   "ad": "Su faturasını öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K27",
+   "ad": "Tahlil sonucuna bak",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K28",
+   "ad": "Banka kartı limitini güncelle",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K29",
+   "ad": "Eski telefonu ikinci ele sat",
+   "hesap": "sosyal",
+   "paylasim": "semt",
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K30",
+   "ad": "Kurye siparişini teslim et",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K31",
+   "ad": "Ders notlarını buluta yükle",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K32",
+   "ad": "Ödevi okul sistemine yükle",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K33",
+   "ad": "Online alışveriş iadesi yap",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K34",
+   "ad": "Tatil fotoğraflarını yükle",
+   "hesap": "sosyal",
+   "paylasim": null,
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K35",
+   "ad": "Komşuyla kargo teslimini ayarla",
+   "hesap": "sosyal",
+   "paylasim": null,
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K36",
+   "ad": "Toplantı davetini kabul et",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K37",
+   "ad": "Doğalgaz faturasını öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K38",
+   "ad": "e-Nabız’dan reçeteye bak",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K39",
+   "ad": "İkinci el eşya satın al",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K40",
+   "ad": "Yemek siparişi ver",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K41",
+   "ad": "Bayram mesajı gönder",
+   "hesap": "sosyal",
+   "paylasim": null,
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K42",
+   "ad": "Servis ücretini öde",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K43",
+   "ad": "Emekli maaşını kontrol et",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K44",
+   "ad": "Burs başvurusu yap",
+   "hesap": "eposta",
+   "paylasim": "okul",
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K45",
+   "ad": "Muhtarlığa dilekçe gönder",
+   "hesap": "eposta",
+   "paylasim": null,
+   "kestirme": "Her yerde kullandığın aynı şifreyle hızlıca gir.",
+   "guvenli": "O siteye özel parolayla gir, iki adımlı doğrulamayı onayla."
+  },
+  {
+   "id": "K46",
+   "ad": "Fotoğraf yarışmasına katıl",
+   "hesap": "sosyal",
+   "paylasim": null,
+   "kestirme": "Kafenin ortak Wi-Fi’ından gir, oturumu kapatma.",
+   "guvenli": "Kendi mobil verinle bağlan, işin bitince oturumu kapat."
+  },
+  {
+   "id": "K47",
+   "ad": "İnternet bankacılığı şifreni yenile",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  },
+  {
+   "id": "K48",
+   "ad": "Grup için hediye siparişi ver",
+   "hesap": "banka",
+   "paylasim": null,
+   "kestirme": "Kayıtlı kartla tek dokunuşta öde, “beni hatırla” açık kalsın.",
+   "guvenli": "Bankanın kendi uygulamasından gir, işlem sonrası çıkış yap."
+  }
+ ],
+ "gun": [
+  {
+   "id": "D01",
+   "ad": "Maaş günü",
+   "metin": "Bugün herkes 1 fazla Zaman’la başlar.",
+   "etki": {
+    "zaman": 1
+   }
+  },
+  {
+   "id": "D02",
+   "ad": "İBB Wi-Fi arızası",
+   "metin": "Bugün kestirme yapan oyuncu torbaya 2 pul atar.",
+   "etki": {
+    "kestirme_pul": 2
+   }
+  },
+  {
+   "id": "D03",
+   "ad": "Fırtına",
+   "metin": "Kargo gecikti. Bu akşam masa tartışması 45 saniye.",
+   "etki": {
+    "tartisma_sn": 45
+   }
+  },
+  {
+   "id": "D04",
+   "ad": "Bayram öncesi yoğunluk",
+   "metin": "Bu akşam torbadan 1 fazla pul çekilir.",
+   "etki": {
+    "cekilis": 1
+   }
+  },
+  {
+   "id": "D05",
+   "ad": "Telefon güncellemesi",
+   "metin": "Bugün her oyuncu bir kez Zaman harcamadan Parola koyabilir.",
+   "etki": {
+    "bedava_parola": 1
+   }
+  },
+  {
+   "id": "D06",
+   "ad": "Mahalle toplantısı",
+   "metin": "Bugün her oyuncu bir kez Zaman harcamadan Yardım edebilir.",
+   "etki": {
+    "bedava_yardim": 1
+   }
+  },
+  {
+   "id": "D07",
+   "ad": "Haberlerde sahte polis",
+   "metin": "Bu akşam engellenen ilk olta endeksi 2 artırır.",
+   "etki": {
+    "ilk_bildir_bonus": 1
+   }
+  },
+  {
+   "id": "D08",
+   "ad": "Sakin bir gün",
+   "metin": "Bugün özel bir şey yok.",
+   "etki": {}
+  },
+  {
+   "id": "D09",
+   "ad": "Elektrik kesintisi",
+   "metin": "Bugün herkes 2 Zaman’la başlar.",
+   "etki": {
+    "zaman_sabit": 2
+   }
+  },
+  {
+   "id": "D10",
+   "ad": "Hafta sonu",
+   "metin": "Bugün görevler kestirmeden yapılamaz.",
+   "etki": {
+    "kestirme_yok": true
+   }
+  }
+ ],
+ "tarama": [
+  {
+   "id": "R1",
+   "kosul": "kilit",
+   "hesap": "banka",
+   "metin": "Gece taraması: kilitsiz banka hesapları"
+  },
+  {
+   "id": "R2",
+   "kosul": "parola",
+   "hesap": "eposta",
+   "metin": "Gece taraması: zayıf parolalı e-posta hesapları"
+  },
+  {
+   "id": "R3",
+   "kosul": "vitrin",
+   "hesap": "sosyal",
+   "metin": "Gece taraması: Vitrin’i açık, kilitsiz sosyal medya hesapları"
+  },
+  {
+   "id": "R4",
+   "kosul": "kilit",
+   "hesap": "sosyal",
+   "metin": "Gece taraması: kilitsiz sosyal medya hesapları"
+  },
+  {
+   "id": "R5",
+   "kosul": "parola",
+   "hesap": "banka",
+   "metin": "Gece taraması: zayıf parolalı banka hesapları"
+  },
+  {
+   "id": "R6",
+   "kosul": "kilit",
+   "hesap": "eposta",
+   "metin": "Gece taraması: kilitsiz e-posta hesapları"
+  },
+  {
+   "id": "R7",
+   "kosul": "parola",
+   "hesap": "sosyal",
+   "metin": "Gece taraması: zayıf parolalı sosyal medya hesapları"
+  }
+ ],
+ "cevap": [
+  {
+   "id": "C1",
+   "ulasildi": true,
+   "metin": "Açtı. Merceği yalnızca Gönderen şeridine tutup cevap ver."
+  },
+  {
+   "id": "C2",
+   "ulasildi": true,
+   "metin": "Açtı. Merceği yalnızca Gönderen şeridine tutup cevap ver."
+  },
+  {
+   "id": "C3",
+   "ulasildi": false,
+   "metin": "Ulaşılamadı: “Toplantıdayım, sonra dönerim.” Kendi okumanla karar ver."
+  }
+ ],
+ "karakter": [
+  {
+   "id": "nermin",
+   "ad": "Nermin Teyze",
+   "yas": 68,
+   "meslek": "Emekli",
+   "semt": "Esenyurt",
+   "iliski": "Elif’in annesi, Deniz’in babaannesi",
+   "yetenek": "Telefonla gelen (SMS ya da arama) mesajlarda günde bir kez bedava Doğrula.",
+   "yetenek_kod": {
+    "bedava_dogrula_kanal": [
+     "sms",
+     "arama"
+    ],
+    "gunluk": 1
+   },
+   "parola": {
+    "eposta": 0,
+    "banka": 0,
+    "sosyal": 1
+   },
+   "vitrin": {
+    "okul": null,
+    "semt": "Esenyurt",
+    "is_yeri": null,
+    "dogum_gunu": "12 Mart",
+    "evcil": "Pamuk",
+    "takim": "Galatasaray"
+   }
+  },
+  {
+   "id": "elif",
+   "ad": "Elif",
+   "yas": 29,
+   "meslek": "Plaza çalışanı",
+   "semt": "Maslak",
+   "iliski": "Nermin’in kızı, Deniz’in halası",
+   "yetenek": "Günde bir kez Zaman harcamadan Parola koy.",
+   "yetenek_kod": {
+    "bedava_parola": 1
+   },
+   "parola": {
+    "eposta": 2,
+    "banka": 1,
+    "sosyal": 1
+   },
+   "vitrin": {
+    "okul": "İTÜ",
+    "semt": "Sarıyer",
+    "is_yeri": "Maslak Plaza",
+    "dogum_gunu": "4 Ağustos",
+    "evcil": null,
+    "takim": "Fenerbahçe"
+   }
+  },
+  {
+   "id": "mert",
+   "ad": "Mert",
+   "yas": 34,
+   "meslek": "Kurye",
+   "semt": "Bağcılar",
+   "iliski": "Elif’in lise arkadaşı",
+   "yetenek": "Kargo ya da teslimat bahaneli mesajlarda doğru ilk tahmin 2 kelime kartı kazandırır.",
+   "yetenek_kod": {
+    "kargo_ek_kelime": 1
+   },
+   "parola": {
+    "eposta": 0,
+    "banka": 0,
+    "sosyal": 1
+   },
+   "vitrin": {
+    "okul": "Bağcılar Lisesi",
+    "semt": "Bağcılar",
+    "is_yeri": "Hızlı Kurye",
+    "dogum_gunu": "19 Mayıs",
+    "evcil": null,
+    "takim": "Beşiktaş"
+   }
+  },
+  {
+   "id": "deniz",
+   "ad": "Deniz",
+   "yas": 21,
+   "meslek": "Üniversite öğrencisi",
+   "semt": "Kadıköy",
+   "iliski": "Nermin Teyze’nin torunu",
+   "yetenek": "Sosyal medyadan (WhatsApp, Instagram) gelen mesajlarda masa tartışması 45 saniye.",
+   "yetenek_kod": {
+    "tartisma_kanal": [
+     "whatsapp",
+     "instagram"
+    ],
+    "sn": 45
+   },
+   "parola": {
+    "eposta": 1,
+    "banka": 0,
+    "sosyal": 0
+   },
+   "vitrin": {
+    "okul": "Marmara Üniversitesi",
+    "semt": "Kadıköy",
+    "is_yeri": "Moda Kafe",
+    "dogum_gunu": "30 Eylül",
+    "evcil": "Fıstık",
+    "takim": "Fenerbahçe"
+   }
+  },
+  {
+   "id": "hasan",
+   "ad": "Hasan Usta",
+   "yas": 52,
+   "meslek": "Esnaf",
+   "semt": "Fatih",
+   "iliski": "Nermin’in eski komşusu, ailenin esnafı",
+   "yetenek": "Günde bir kez Zaman harcamadan Yardım et.",
+   "yetenek_kod": {
+    "bedava_yardim": 1
+   },
+   "parola": {
+    "eposta": 0,
+    "banka": 1,
+    "sosyal": 0
+   },
+   "vitrin": {
+    "okul": null,
+    "semt": "Fatih",
+    "is_yeri": "Hasan Usta Hırdavat",
+    "dogum_gunu": "1 Ocak",
+    "evcil": "Karabaş",
+    "takim": "İstanbulspor"
+   }
+  }
+ ],
+ "altin_kurallar": [
+  "Kurumlar asla kod, şifre ya da kart bilgisi istemez.",
+  "Telefonla para, altın ya da IBAN isteyen kurum olmaz.",
+  "Taklit alan adı tehlikelidir: harf harf oku.",
+  "Zayıf işaretler (acele, korku, fazla iyi teklif, bilinmeyen ya da yeni numara) birleşince dur.",
+  "Seni kendi uygulamana yönlendiren mesaj zararsızdır."
+ ],
+ "kurtarma_adimlari": [
+  "Parolanı değiştir",
+  "Hesabı kilitle",
+  "Bankanı ya da platformu kendi uygulamasından ara",
+  "Grubu uyar ve bildir"
+ ],
+ "kelimeler": [
+  "çay",
+  "simit",
+  "vapur",
+  "martı",
+  "kumru",
+  "boza",
+  "lodos",
+  "poyraz",
+  "tramvay",
+  "füniküler",
+  "galeta",
+  "leblebi",
+  "kestane",
+  "salep",
+  "çınar",
+  "erguvan",
+  "lale",
+  "midye",
+  "pide",
+  "ayva",
+  "incir",
+  "kiraz",
+  "balkon",
+  "cumba",
+  "kaldırım",
+  "yokuş",
+  "iskele",
+  "fener",
+  "kule",
+  "köprü",
+  "pazar",
+  "bakkal",
+  "kedi",
+  "güvercin",
+  "yağmur",
+  "kar",
+  "şemsiye",
+  "termos",
+  "demlik",
+  "nar"
+ ],
+ "ileri_deste": {
+  "gonderen": [
+   {
+    "id": "G25",
+    "sinif": "tanidik_y",
+    "kanal": "sesli",
+    "ad": "{SAG}",
+    "alt": "Sesli mesaj · kayıtlı olmayan numara · ses tıpatıp aynı",
+    "uygun": "kisi",
+    "zayif": 1
+   },
+   {
+    "id": "G26",
+    "sinif": "tanidik_y",
+    "kanal": "arama",
+    "ad": "{SAG}",
+    "alt": "Görüntülü arama · kamera bulanık",
+    "uygun": "kisi",
+    "zayif": 1
+   },
+   {
+    "id": "G27",
+    "sinif": "kurum_t",
+    "kanal": "eposta",
+    "ad": "Bankan",
+    "alt": "guvenlik@bankan-tr.com · logolu, yazım hatasız",
+    "uygun": "kurum",
+    "zayif": 1
+   }
+  ],
+  "istek": [
+   {
+    "id": "I25",
+    "tur": "link_taklit",
+    "uygun": "kurum",
+    "hesap": "eposta",
+    "metin": "Belgeniz hazır: kisa.link/belge",
+    "kanca": 1,
+    "tablo": {
+     "kurum_k": "olta",
+     "kurum_t": "olta",
+     "bilinmeyen": "olta",
+     "tanidik_k": "olta",
+     "tanidik_y": "olta"
+    },
+    "kalkan": false,
+    "gizli_iz": {
+     "gorunen": "kisa.link/belge",
+     "dogrulaninca": "turkiye-gov.com.tr"
+    }
+   },
+   {
+    "id": "I26",
+    "tur": "link_taklit",
+    "uygun": "kisi",
+    "hesap": "sosyal",
+    "metin": "Videoda sen varsın, bak: t.ly/v1d",
+    "kanca": 1,
+    "tablo": {
+     "kurum_k": "olta",
+     "kurum_t": "olta",
+     "bilinmeyen": "olta",
+     "tanidik_k": "olta",
+     "tanidik_y": "olta"
+    },
+    "kalkan": false,
+    "gizli_iz": {
+     "gorunen": "t.ly/v1d",
+     "dogrulaninca": "faceb00k-login.net"
+    }
+   }
+  ]
+ },
+ "sayilar": {
+  "baslangic_endeks": 6,
+  "endeks_tavan": 12,
+  "gunluk_zaman": 3,
+  "gun": 5,
+  "ders_modu_gun": 3,
+  "gorev_hedefi_4kisi": 24,
+  "ders_modu_gorev": 15,
+  "bildir_jetonu_aksam": 2,
+  "tartisma_sn": 30,
+  "hedefli_sn": 20,
+  "hedefli_ceza": 1,
+  "olta_ceza": 1,
+  "yanlis_alarm_ceza": 1,
+  "sehir_payi_gece": 1,
+  "aksam_kisi_basi_max_mesaj": 2,
+  "sessiz_aksam_garantisi": 2,
+  "tarama_artisi_gunden": 3,
+  "maliyet": {
+   "gorev_guvenli": 2,
+   "gorev_kestirme": 1,
+   "paylas": 0,
+   "kelime_cek": 1,
+   "parola_koy": "1 Zaman ya da 1 kelime kartı",
+   "kilit_tak": 1,
+   "yardim_et": 1,
+   "kurtar": 2
+  },
+  "baslangic_kelime": 2,
+  "kelime_cek_adet": 2,
+  "parola_guc": {
+   "zayif": "1 kelime",
+   "orta": "2 kelime",
+   "guclu": "3+ kelime"
+  }
+ },
+ "istatistik": {
+  "olta_orani": 0.644
+ }
+}

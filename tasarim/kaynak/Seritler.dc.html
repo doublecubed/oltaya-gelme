@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Mesaj şeritleri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; min-height: 900px; box-sizing: border-box; background: #F4EDE1; color: #2B2A28; font-family: 'IBM Plex Sans', sans-serif; padding: 48px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 40px">Mesaj üç şeritten kurulur</h1>
+      <p style="margin: 0; font-size: 16px; color: #5E5A53; max-width: 640px">Gönderen kimden geldiğini, Bahane neden yazıldığını, İstek ne istediğini söyler. Her şeridin rengi sabittir, oyuncu hangi şeride baktığını renkten bilir.</p>
+    </div>
+    <div style="display: flex; gap: 16px; font-size: 13px">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #BBD0DA"></span>Gönderen</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #F0DC9E"></span>Bahane</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #E9C3B5"></span>İstek</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start">
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 22px">Gönderen</h2>
+      <div style="background: #BBD0DA; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B2A28" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #2A4655">GÖNDEREN · SMS</span>
+          <span style="font-size: 17px; font-weight: 600">e-Devlet</span>
+          <span style="font-size: 13px; color: #2A4655">SMS başlığı: e-DEVLET · kayıtlı</span>
+        </div>
+      </div>
+      <div style="background: #BBD0DA; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B2A28" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 15.5 9.3 13a4 4 0 1 1 1.6 1.6z" stroke-linejoin="round"/></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #2A4655">GÖNDEREN · WHATSAPP</span>
+          <span style="font-size: 17px; font-weight: 600">Ece</span>
+          <span style="font-size: 13px; color: #2A4655">“Yeni numaram bu” · kayıtlı değil</span>
+        </div>
+      </div>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px">
+        <li>Kanal ikonu: SMS, WhatsApp, Instagram, e-posta, arama, QR.</li>
+        <li>Zayıf işaret alt satırda durur: kayıtlı değil, yeni numara, yurt dışı numara.</li>
+        <li>Tanıdık gönderen her zaman sağdaki oyuncunun adını taşır.</li>
+      </ul>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 22px">Bahane</h2>
+      <div style="background: #F0DC9E; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #5C4A12">BAHANE · HEDEFLİ</span>
+        <span style="font-size: 16px; line-height: 1.45"><span style="background: #FFFFFF; border-radius: 6px; padding: 1px 6px; font-weight: 600">Esenyurt</span> bölgesindeki abonelerimize: borcunuz nedeniyle suyunuz yarın kesilecek.</span>
+      </div>
+      <div style="background: #F0DC9E; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #5C4A12">BAHANE</span>
+        <span style="font-size: 16px; line-height: 1.45">Siparişiniz kargoya verildi.</span>
+      </div>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px">
+        <li>Beyaz kutu oyuncunun Vitrin’inden gelen bilgi. Arkasına hiç ek gelmez.</li>
+        <li>Acele, korku ve fazla iyi teklif etiketi açıkta yazmaz; mercek açılınca altı çizilir.</li>
+        <li>Kişisel bilgi tek başına ele vermez: hitap eden mesaj da gerçek çıkabilir.</li>
+      </ul>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 22px">İstek</h2>
+      <div style="background: #E9C3B5; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #6B2E22">İSTEK · PARA</span>
+        <span style="font-size: 16px; line-height: 1.45">Market parasını bana IBAN’dan gönderir misin?</span>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+          <span style="background: #FFFFFF; border-radius: 8px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; text-align: center; line-height: 1.2"><span style="font-weight: 600; color: #9E1F2E; font-size: 12px">✕ olta</span>kurum</span>
+          <span style="background: #FFFFFF; border-radius: 8px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; text-align: center; line-height: 1.2"><span style="font-weight: 600; color: #9E1F2E; font-size: 12px">✕ olta</span>taklit</span>
+          <span style="background: #FFFFFF; border-radius: 8px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; text-align: center; line-height: 1.2"><span style="font-weight: 600; color: #9E1F2E; font-size: 12px">✕ olta</span>bilinmeyen</span>
+          <span style="background: #FFFFFF; border-radius: 8px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; text-align: center; line-height: 1.2; outline: 2px solid #2B2A28"><span style="font-weight: 600; font-size: 12px">± say</span>tanıdık</span>
+          <span style="background: #FFFFFF; border-radius: 8px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; text-align: center; line-height: 1.2"><span style="font-weight: 600; color: #9E1F2E; font-size: 12px">✕ olta</span>yeni no</span>
+        </div>
+      </div>
+      <div style="background: #E9C3B5; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #6B2E22">İSTEK · BAĞLANTI</span>
+        <span style="font-size: 16px; line-height: 1.45">Ödeme için bağlantıya dokunun: <span style="font-weight: 600; border-bottom: 2px dotted #6B2E22">bit.ly/odeme-24</span></span>
+        <span style="font-size: 13px; color: #6B2E22">Doğrula ile görünür: ispark-odeme.net</span>
+      </div>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px">
+        <li>Alttaki beş hücre bağlam tablosu: aynı istek kimden geldiğine göre olta ya da gerçek olur.</li>
+        <li>“say” hücresi: zayıf işaretleri topla, iki ve üstü oltadır.</li>
+        <li>Kısaltılmış bağlantının gerçek adresi yalnız Doğrula ile açılır.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 20px; align-items: center; background: #FFFFFF; border-radius: 18px; padding: 18px 22px">
+    <div style="width: 150px; height: 64px; border-radius: 12px; background: #C8283A; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-size: 26px; letter-spacing: 4px; color: #D8C7EE; flex: none" aria-hidden="true">KLMR</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5">Mercek katmanı: kırmızı zemin ve üstünde lila sahte harfler. Fiziksel kartta kırmızı mercek bu harfleri siler ve gizli işaretleri gösterir; telefonda katman basılı tutunca kalkar. Basılı tutamayan oyuncu için aynı ekranda “Merceği aç” butonu var.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

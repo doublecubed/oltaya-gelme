@@ -1,0 +1,44 @@
+{
+  "aciklama": "Oltaya Gelme! ekranlarında kullanılan renkler, yazı tipleri ve ölçüler. Değerler tasarım tuvalindeki HTML kaynaklarından alındı.",
+  "ekran": {
+    "tasarim_boyutu_px": [390, 844],
+    "guvenli_alan": "env(safe-area-inset-top) ve env(safe-area-inset-bottom) kullan; çizimdeki saat, pil ve kamera alanı telefonun kendisine ait, kodda çizilmez",
+    "ust_hap": { "genislik": 190, "yukseklik": 36, "radius": 20, "renk": "#000000", "icerik": "sol: oyun ikonu + Endeks N, sağ: gün ya da kalan süre" },
+    "en_kucuk_dokunma_alani_px": 44
+  },
+  "renkler": {
+    "murekkep": "#2B2A28",
+    "kagit": "#F4EDE1",
+    "olta_kirmizi": "#C8283A",
+    "olta_kirmizi_koyu_yazi": "#9E1F2E",
+    "dogrula_mavi": "#007AFF",
+    "gercek_yesil": "#1F6A3A",
+    "lila": "#B9A9D0",
+    "hardal": "#E9C46A",
+    "ios_sistem_gri": { "balon": "#E9E9EB", "ayirici": "#C6C6C8", "ikincil_yazi": "#8E8E93", "klavye_zemin": "#D1D3D9", "panel": "#F2F2F7" },
+    "serit": { "gonderen": "#BBD0DA", "bahane": "#F0DC9E", "istek": "#E9C3B5" },
+    "hesap_ikonlari": { "eposta": "#2F6FDF", "banka": "#1F6A3A", "sosyal": "#B03A72" },
+    "duvar_kagidi": {
+      "gunduz": "linear-gradient(165deg, #F7E8A6 0%, #F5D9C8 45%, #EDC9DE 100%)",
+      "sabah": "linear-gradient(170deg, #F8EAB0 0%, #F3D2C4 50%, #E8C3DD 100%)",
+      "gece": "linear-gradient(175deg, #1B1D3A 0%, #2D2147 55%, #4A2340 100%)"
+    },
+    "buzlu_kart": "rgba(255, 255, 255, 0.72-0.78), radius 24-26",
+    "parola_gucu": { "zayif": "#C8283A", "orta": "#E0A526", "guclu": "#1F6A3A" }
+  },
+  "yazi_tipleri": {
+    "telefon_parcalari": { "aile": "Inter", "agirliklar": [400, 500, 600, 700, 800], "nerede": "mesaj, görevler, kilit ekranı, uyarı penceresi, profil kartları" },
+    "oyun_basliklari": { "aile": "Fraunces", "agirliklar": [500, 700], "nerede": "lobi, Hafta Fişi, kart başlıkları, OLTA damgası" },
+    "oyun_govde": { "aile": "IBM Plex Sans", "agirliklar": [400, 500, 600], "nerede": "lobi, Hafta Fişi" },
+    "es_aralikli": { "aile": "IBM Plex Mono", "nerede": "Hafta Fişi, profil kartındaki parolalar" },
+    "not": "Hepsi Google Fonts'ta, latin-ext alt kümesiyle Türkçe harfleri destekliyor"
+  },
+  "boyutlar": {
+    "mesaj_balonu": { "yazi": 17, "satir_yuksekligi": 1.3, "radius": 18, "son_balon_radius": "18 18 18 4", "max_genislik": 272, "ic_bosluk": "8 13" },
+    "uyari_penceresi": { "genislik": 290, "radius": 16, "buton_min_yukseklik": 56, "baslik": 17, "aciklama": 13 },
+    "bildirim_karti": { "radius": 24, "ic_bosluk": "12 14", "ikon": 38, "baslik": 15, "govde": 15 },
+    "gorev_karti": { "radius": 26, "ic_bosluk": 14, "ikon": 40, "baslik": 17, "buton_yukseklik": 40 },
+    "kilit_ekrani_saat": { "boyut": 92, "agirlik": 600, "harf_araligi": -3 }
+  },
+  "ikonlar": "Hepsi 24'lük ızgarada, dolgusuz, 1.8-2.2 çizgi kalınlığında SVG. Kaynak dosyalarda satır içi duruyor; istenirse Lucide ya da Tabler ikon setiyle değiştirilebilir."
+}
