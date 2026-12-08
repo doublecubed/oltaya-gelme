@@ -355,8 +355,11 @@ input { font: inherit; }
 
 /* ---------- lobby ---------- */
 .kod-kutular { display: flex; gap: 8px; }
-.kod-kutular span { width: 52px; height: 62px; border-radius: 12px; background: var(--murekkep); color: #fff; display: grid; place-items: center; font: 700 34px var(--baslik); }
-.qr { width: 112px; height: 112px; flex: none; }
+/* Lobby code row: the boxes and the QR shrink on narrow phones instead of pushing the QR past
+   the right edge (.ekran clips overflow-x). min-width: 0 lets the text column shrink below its content. */
+.kod-satir .esnek { min-width: 0; }
+.kod-kutular span { flex: 1 1 0; min-width: 0; max-width: 52px; height: 62px; border-radius: 12px; background: var(--murekkep); color: #fff; display: grid; place-items: center; font: 700 clamp(26px, 8vw, 34px) var(--baslik); }
+.qr { width: clamp(84px, 27vw, 112px); height: clamp(84px, 27vw, 112px); flex: none; }
 .qr svg { width: 100%; height: 100%; display: block; }
 .oyuncu-satiri { background: #fff; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; }
 .oyuncu-satiri .ok { width: 36px; height: 36px; border-radius: 10px; background: #f1ebe0; font-size: 16px; }

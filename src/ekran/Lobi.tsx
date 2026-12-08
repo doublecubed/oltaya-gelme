@@ -61,7 +61,7 @@ export function Lobi() {
         <span class="soluk">Lobi</span>
       </div>
 
-      <div class="kart satir mt" style={{ alignItems: 'flex-start' }}>
+      <div class="kart satir mt kod-satir" style={{ alignItems: 'flex-start' }}>
         <div class="esnek">
           <div class="soluk kucuk">Oda kodu · {meta.gorunurluk === 'acik' ? 'herkese açık' : 'özel'}</div>
           <div class="kod-kutular mt" aria-label={`Oda kodu ${kod.split('').join(' ')}`}>
