@@ -83,9 +83,9 @@ export function Gunduz() {
                 </div>
               </div>
               <div class="butonlar">
-                <button class="btn cizgi kirmizi-c" disabled={mesgul || ben.zaman < 1 || !!etki.kestirme_yok}
+                <button class="btn cizgi" disabled={mesgul || ben.zaman < 1 || !!etki.kestirme_yok}
                   onClick={() => gonder({ tur: 'gorevYap', veri: { kart: kid, yol: 'kestirme' } }, true)}>Kestirme · 1 Zaman</button>
-                <button class="btn yesil" disabled={mesgul || ben.zaman < 2}
+                <button class="btn koyu" disabled={mesgul || ben.zaman < 2}
                   onClick={() => gonder({ tur: 'gorevYap', veri: { kart: kid, yol: 'guvenli' } }, true)}>Güvenli · 2 Zaman</button>
               </div>
               <div class="aciklama">
@@ -182,7 +182,7 @@ export function Gunduz() {
             {h.dustu && (
               <>
                 <p class="soluk kucuk">Düşmüş her hesap her gece endeksi 1 düşürür ve adınla sahte mesaj gönderilebilir. Kurtarılan hesap kilitli döner.</p>
-                <button class="btn kirmizi tam" disabled={mesgul || ben.zaman < 2} onClick={() => yap({ tur: 'kurtar', veri: { hesap: h.tur } })}>Kurtar · 2 Zaman</button>
+                <button class="btn koyu tam" disabled={mesgul || ben.zaman < 2} onClick={() => yap({ tur: 'kurtar', veri: { hesap: h.tur } })}>Kurtar · 2 Zaman</button>
               </>
             )}
           </Sayfa>

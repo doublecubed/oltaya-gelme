@@ -101,3 +101,8 @@ The GDD, card data and code use Turkish terms. This table gives their English me
 | uçtan uca (`uctanuca`) | end to end | Full-game emulator test |
 | ekran | screen | `src/ekran/`, one component per phase |
 | HaftaFisi | Week Receipt (screen) | End-of-game summary screen |
+| konu | topic | Topic tag on message cards; `genel` matches all (D-014) |
+| sahte | fake | `sahte.ts`: never-valid IBAN, T.C. number and code generators |
+| kodBildirimi | code notification | The real service's code SMS shown above a code-stealing request |
+| PaylasimCercevesi (ekran paylaşımı / ekran görüntüsü) | share frame (screen share / screenshot) | How other players' phones are shown |
+| Portre, VitrinIkon | portrait, Showcase icon | SVG pictures in `gorseller.tsx` |

@@ -1,6 +1,7 @@
 // Evening: the message loop. Target, other players and the asked player see different screens.
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import type { AktifMesaj, MesajMetni } from '../motor/durum';
+import type { AktifMesaj, MesajMetni, Oyuncu } from '../motor/durum';
 import { KARTLAR } from '../veri/kartlar';
 import { KANAL_AD, sonucSatirlari } from './metinler';
 import { Avatar, Ikon, UstHap, oyuncuAdi, sureYaz, useKalan, useOda } from './ortak';
@@ -20,6 +21,12 @@ function SohbetUst({ m }: { m: MesajMetni | null }) {
 function Baloncuklar({ m, iz }: { m: MesajMetni; iz?: { gorunen: string; gercek: string } | null }) {
   return (
     <>
+      {m.kodBildirimi && (
+        <div class="kod-bildirimi" role="note">
+          <div class="ikon">{Ikon.kilit(16)}</div>
+          <div><b>{m.kodBildirimi.kimden}</b> · şimdi<br />{m.kodBildirimi.metin}</div>
+        </div>
+      )}
       <div class="zaman-damgasi">{KANAL_AD[m.kanal] ?? m.kanal}<br />Bugün 19:{String(10 + (m.bahane.length % 49)).padStart(2, '0')}</div>
       <div class="balon">{m.bahane}</div>
       <div class="balon">
@@ -36,7 +43,7 @@ function AksamSirasi() {
   return (
     <div class="kucuk soluk ortala" style={{ padding: '8px 16px' }}>
       Bu akşam: {durum.aksamSirasi.map((id, i) => (
-        <span key={i} style={{ fontWeight: am?.no === i ? 700 : 400, color: am?.no === i ? 'var(--murekkep)' : undefined }}>
+        <span key={i} style={{ fontWeight: am?.no === i ? 700 : 400, textDecoration: am?.no === i ? 'underline' : undefined }}>
           {i > 0 && ' · '}{oyuncuAdi(durum, id)}
         </span>
       ))}
@@ -72,18 +79,17 @@ function HedefEkrani({ am }: { am: AktifMesaj }) {
       <div class="sohbet-govde">
         {m && <Baloncuklar m={m} />}
         <div class="bosluk" />
-        {am.adim === 'tahmin' && <div class="ipucu">Mesajı masaya sesli oku.<br />Sonra klavyenin üstünden ilk tahminini seç.</div>}
-        {am.adim !== 'tahmin' && am.hedefli && <div class="ipucu" style={{ color: 'var(--kirmizi)' }}>Bu mesaj sana özel bilgini kullanıyor. Konuşmak yasak: tek başına karar ver.</div>}
+        {am.adim === 'tahmin' && <div class="ipucu">Önce kendin oku ve ilk tahminini ver.<br />Sonra mesaj herkesin ekranına gelir.</div>}
+        {am.adim !== 'tahmin' && am.hedefli && <div class="ipucu" style={{ color: 'var(--murekkep)', fontWeight: 600 }}>Bu mesaj sana özel bilgini kullanıyor. Konuşmak yasak: tek başına karar ver.</div>}
       </div>
       {am.adim === 'tahmin' ? (
-        <>
-          <div class="tahmin-cubugu">
-            <span>İlk tahminin</span>
-            <button class="olta" disabled={mesgul} onClick={() => gonder({ tur: 'ilkTahmin', veri: { deger: 'olta' } }, true)}>{Ikon.olta(16)} Olta</button>
-            <button class="gercek" disabled={mesgul} onClick={() => gonder({ tur: 'ilkTahmin', veri: { deger: 'gercek' } }, true)}>{Ikon.tik(16)} Gerçek</button>
+        <div class="tahmin-alani">
+          <div class="baslik">İlk tahminin? <span>(yalnız sen görüyorsun)</span></div>
+          <div class="tahmin-tuslari">
+            <button class="olta" disabled={mesgul} onClick={() => gonder({ tur: 'ilkTahmin', veri: { deger: 'olta' } }, true)}>{Ikon.olta(22)}<span>Olta</span></button>
+            <button class="gercek" disabled={mesgul} onClick={() => gonder({ tur: 'ilkTahmin', veri: { deger: 'gercek' } }, true)}>{Ikon.tik(22)}<span>Gerçek</span></button>
           </div>
-          <Klavye />
-        </>
+        </div>
       ) : (
         <div class="sohbet-alt">
           <div class="satir arasi">
@@ -100,16 +106,6 @@ function HedefEkrani({ am }: { am: AktifMesaj }) {
         </div>
       )}
       {kararAcik && am.adim !== 'tahmin' && <KararPenceresi am={am} kapat={am.adim === 'karar' ? null : () => setKararAcik(false)} />}
-    </div>
-  );
-}
-
-function Klavye() {
-  const satirlar = ['qwertyuıopğü', 'asdfghjklşi', 'zxcvbnmöç'];
-  return (
-    <div class="klavye" aria-hidden="true">
-      {satirlar.map((s) => <div key={s}>{s.split('').map((h) => <i key={h}>{h}</i>)}</div>)}
-      <div><i style={{ maxWidth: 80 }}>123</i><i style={{ maxWidth: 200 }}>boşluk</i><i style={{ maxWidth: 80 }}>gönder</i></div>
     </div>
   );
 }
@@ -141,12 +137,12 @@ function KararPenceresi({ am, kapat }: { am: AktifMesaj; kapat: (() => void) | n
           <b>Bu mesajla ne yapacaksın?</b>
           <small>Mercek, karardan sonra açılır.</small>
         </div>
-        <button class="uy" disabled={mesgul} onClick={() => sec('uy')}><b>Uy</b><small>Olta ise endeks −1 ve bir hesabın düşer</small></button>
+        <button class="uy" disabled={mesgul} onClick={() => sec('uy')}><b>{Ikon.tik(18)} Uy</b><small>Gerçek sayıyorsun · olta ise endeks −1 ve bir hesabın düşer</small></button>
         <button class="dogrula" disabled={mesgul} onClick={() => sec('dogrula')}>
-          <b>Doğrula</b><small>{bedava ? 'Zarar yok · bugün bedava (yetenek)' : 'Zarar yok, yarın 1 Zaman eksik'}</small>
+          <b>{Ikon.mercek(18)} Doğrula</b><small>{bedava ? 'Zarar yok · bugün bedava (yetenek)' : 'Zarar yok, yarın 1 Zaman eksik'}</small>
         </button>
         <button class="engelle" disabled={mesgul || durum.bildirJetonu < 1} onClick={() => sec('engelle')}>
-          <b>Engelle ve bildir</b><small>Olta ise endeks +1, gerçekse −1 · {durum.bildirJetonu} jeton kaldı</small>
+          <b>{Ikon.bayrak(18)} Engelle ve bildir</b><small>Olta sayıyorsun · olta ise endeks +1, gerçekse −1 · {durum.bildirJetonu} jeton kaldı</small>
         </button>
         {kapat && <button class="vazgec" onClick={kapat}><b>Biraz daha tartış</b></button>}
       </div>
@@ -155,6 +151,23 @@ function KararPenceresi({ am, kapat }: { am: AktifMesaj; kapat: (() => void) | n
 }
 
 // ---------------------------------------------------------------- everyone else
+/**
+ * Another player's phone, shown as a screen share (or, in the lens, a screenshot) so it
+ * never looks like a message on your own phone (team feedback item 6).
+ */
+function PaylasimCercevesi({ hedef, tur, children }: { hedef: Oyuncu | undefined; tur: 'yayin' | 'goruntu'; children: ComponentChildren }) {
+  return (
+    <div class="paylasim">
+      <div class="paylasim-ust">
+        {hedef && <Avatar ad={hedef.ad} koltuk={hedef.koltuk} karakter={hedef.karakter} boyut={26} />}
+        <span>{tur === 'yayin' ? <><i class="canli" />Ekran paylaşımı</> : 'Ekran görüntüsü'}</span>
+        <b>{hedef?.ad}</b>
+      </div>
+      <div class="paylasim-telefon">{children}</div>
+    </div>
+  );
+}
+
 function IzleyiciEkrani({ am }: { am: AktifMesaj }) {
   const { durum, uid } = useOda();
   const kalan = useKalan();
@@ -168,7 +181,7 @@ function IzleyiciEkrani({ am }: { am: AktifMesaj }) {
         <div class="bosluk" />
         <div class="bildirim">
           <div class="ikon">{Ikon.zarf()}</div>
-          <div class="esnek"><b>Mesaj geldi: {hedef?.ad}</b><span>Sesli okuyacak ve gizlice ilk tahminini verecek. Dinle.</span></div>
+          <div class="esnek"><b>Mesaj geldi: {hedef?.ad}</b><span>Okuyor ve gizlice ilk tahminini veriyor. Mesaj birazdan herkesin ekranına gelecek.</span></div>
           <span class="zaman">şimdi</span>
         </div>
         <div class="bosluk" />
@@ -177,29 +190,26 @@ function IzleyiciEkrani({ am }: { am: AktifMesaj }) {
     );
   }
   return (
-    <div class="ekran sohbet">
+    <div class="ekran izleyici">
       <UstHap />
       {am.hedefli ? (
-        <div class="sohbet-govde">
-          <div class="sessiz">
-            <div class="buyuk">Sessiz</div>
-            <p>Hedefli mesaj: {hedef?.ad} için kişisel bilgiyle yazılmış. Konuşmak yasak.</p>
-            <b style={{ fontSize: 40, fontVariantNumeric: 'tabular-nums' }}>{kalan !== null ? kalan : ''}</b>
-            <p class="soluk kucuk">saniye</p>
-          </div>
+        <div class="sessiz">
+          <div class="buyuk">Sessiz</div>
+          <p>Hedefli mesaj: {hedef?.ad} için kişisel bilgiyle yazılmış. Konuşmak yasak.</p>
+          <b style={{ fontSize: 40, fontVariantNumeric: 'tabular-nums' }}>{kalan !== null ? kalan : ''}</b>
+          <p class="soluk kucuk">saniye</p>
         </div>
       ) : (
-        <>
+        <PaylasimCercevesi hedef={hedef} tur="yayin">
           <SohbetUst m={am.metin} />
           <div class="sohbet-govde">
             {am.metin && <Baloncuklar m={am.metin} />}
-            <div class="bosluk" />
           </div>
-        </>
+        </PaylasimCercevesi>
       )}
-      <div class="sohbet-alt">
+      <div class="izleyici-alt">
         <div class="satir arasi">
-          <span class="satir">{hedef && <Avatar ad={hedef.ad} koltuk={hedef.koltuk} boyut={30} />} {am.adim === 'karar' ? `Karar veriyor: ${hedef?.ad}` : am.hedefli ? `Düşünüyor: ${hedef?.ad}` : 'Tartışın: olta mı, gerçek mi?'}</span>
+          <span class="satir">{hedef && <Avatar ad={hedef.ad} koltuk={hedef.koltuk} karakter={hedef.karakter} boyut={30} />} {am.adim === 'karar' ? `Karar veriyor: ${hedef?.ad}` : am.hedefli ? `Düşünüyor: ${hedef?.ad}` : 'Tartışın: olta mı, gerçek mi?'}</span>
           <b style={{ fontVariantNumeric: 'tabular-nums' }}>{kalan !== null ? sureYaz(kalan) : ''}</b>
         </div>
         <SoruDurumu am={am} />
@@ -222,7 +232,7 @@ function ArayanEkran({ am }: { am: AktifMesaj }) {
       <div style={{ fontSize: 28, fontWeight: 600 }}>{hedef}</div>
       <div class="soluk">arıyor…</div>
       <div class="gizli">
-        <div class="etiket" style={{ color: '#ffb3bc' }}>Mercek · yalnız sen görüyorsun</div>
+        <div class="etiket" style={{ color: 'var(--lila)' }}>Mercek · yalnız sen görüyorsun</div>
         <p style={{ fontSize: 17, margin: '8px 0 0' }}>Senin adınla gelen mesajı <b>{yazdim ? 'sen yazdın' : 'sen yazmadın'}</b>.</p>
         <p class="kucuk" style={{ opacity: .8 }}>Masaya doğruyu söyle.</p>
       </div>
@@ -233,40 +243,49 @@ function ArayanEkran({ am }: { am: AktifMesaj }) {
       )}
       <div class="bosluk" />
       <div class="tuslar">
-        <button style={{ background: 'var(--yesil)' }} disabled={mesgul} onClick={() => gonder({ tur: 'cevapVer', veri: { benYazdim: true } }, true)}>Ben yazdım</button>
-        <button style={{ background: 'var(--kirmizi)' }} disabled={mesgul} onClick={() => gonder({ tur: 'cevapVer', veri: { benYazdim: false } }, true)}>Ben yazmadım</button>
+        <button style={{ background: '#fff', color: 'var(--murekkep)' }} disabled={mesgul} onClick={() => gonder({ tur: 'cevapVer', veri: { benYazdim: true } }, true)}>Ben yazdım</button>
+        <button style={{ background: 'transparent', border: '2px solid #fff' }} disabled={mesgul} onClick={() => gonder({ tur: 'cevapVer', veri: { benYazdim: false } }, true)}>Ben yazmadım</button>
       </div>
     </div>
   );
 }
 
 // ---------------------------------------------------------------- lens
+const KARAR_TON = { uy: 'yesil', dogrula: 'gri', engelle: 'kirmizi' } as const;
+
 function Mercek({ am }: { am: AktifMesaj }) {
   const { durum, uid, ozel, gonder, mesgul, evSahibiMiyim } = useOda();
   const [acik, setAcik] = useState(false);
   const hedefBen = am.hedef === uid;
   const m = am.metin ?? (hedefBen ? ozel.mesaj : null);
+  const hedefOyuncu = durum.oyuncular.find((p) => p.id === am.hedef);
   const hedef = oyuncuAdi(durum, am.hedef);
   const satirlar = sonucSatirlari(am, hedefBen);
   const kural = am.altinKural !== null ? KARTLAR.altin_kurallar[am.altinKural] : null;
-  const renk = am.karar === 'uy' ? 'acil' : am.karar === 'dogrula' ? 'mavi' : '';
-  return (
-    <div class="ekran sohbet">
-      <UstHap sag={am.karar ? KARAR_AD[am.karar] : ''} ton={renk as never} />
+
+  const sohbet = (
+    <>
       <SohbetUst m={m} />
       <div class="sohbet-govde">
-        {m ? <Baloncuklar m={m} iz={am.gizliIz} /> : <div class="ipucu">Hedefli mesajdı: metni yalnız {hedef} gördü.</div>}
+        {m ? <Baloncuklar m={m} iz={acik ? am.gizliIz : null} /> : <div class="ipucu">Hedefli mesajdı: metni yalnız {hedef} gördü.</div>}
         {acik && <div class={`damga ${am.olta ? 'olta' : 'gercek'}`}>{am.olta ? 'OLTA' : 'GERÇEK'}</div>}
         {!acik && (
-          <div class="mercek-katman" onPointerDown={() => setAcik(true)} role="button" tabIndex={0}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setAcik(true); }} aria-label="Merceği aç">
-            <div>OLTA·GERÇEK·OLTA<br />GERÇEK·OLTA·GERÇEK<small>Gerçek yüzünü görmek için merceğe basılı tut</small></div>
-          </div>
+          <button class="mercek-katman" onClick={() => setAcik(true)} aria-label="Merceği aç: öğrenmek için tıkla">
+            <span class="mercek-ikon">{Ikon.mercek(112)}</span>
+            <b>Öğrenmek için tıkla</b>
+          </button>
         )}
       </div>
+    </>
+  );
+
+  return (
+    <div class={`ekran ${hedefBen ? 'sohbet' : 'izleyici'}`}>
+      <UstHap sag={am.karar ? KARAR_AD[am.karar] : ''} ton={am.karar ? KARAR_TON[am.karar] : ''} />
+      {hedefBen ? sohbet : <PaylasimCercevesi hedef={hedefOyuncu} tur="goruntu">{sohbet}</PaylasimCercevesi>}
       <div class="mercek-panel">
         {!acik ? (
-          <button class="baglanti" onClick={() => setAcik(true)}>Merceği aç</button>
+          <button class="baglanti" onClick={() => setAcik(true)}>Öğrenmek için tıkla</button>
         ) : (
           <>
             {kural && (

@@ -17,7 +17,10 @@
    "ad": "e-Devlet",
    "alt": "SMS başlığı: e-DEVLET · kayıtlı",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "devlet"
+   ]
   },
   {
    "id": "G02",
@@ -26,7 +29,10 @@
    "ad": "İBB Beyaz Masa",
    "alt": "153 · kayıtlı",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "G03",
@@ -35,7 +41,11 @@
    "ad": "Bankan",
    "alt": "SMS başlığı: BANKAN · kayıtlı",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "banka",
+    "odul"
+   ]
   },
   {
    "id": "G04",
@@ -44,7 +54,10 @@
    "ad": "MHRS",
    "alt": "SMS başlığı: MHRS · kayıtlı",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "saglik"
+   ]
   },
   {
    "id": "G05",
@@ -53,7 +66,10 @@
    "ad": "Kargo firması",
    "alt": "SMS başlığı: KARGO · kayıtlı",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kargo"
+   ]
   },
   {
    "id": "G06",
@@ -62,7 +78,10 @@
    "ad": "e-Okul VBS",
    "alt": "Uygulama bildirimi",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "okul"
+   ]
   },
   {
    "id": "G07",
@@ -71,7 +90,10 @@
    "ad": "e-Devlet Destek",
    "alt": "+90 850 304 •• •• · kayıtlı değil",
    "uygun": "kurum",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "devlet"
+   ]
   },
   {
    "id": "G08",
@@ -80,7 +102,10 @@
    "ad": "IBB-Mezarlik",
    "alt": "Bilinmeyen SMS başlığı",
    "uygun": "kurum",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "G09",
@@ -89,7 +114,11 @@
    "ad": "Banka Güvenlik Birimi",
    "alt": "0212 9•• •• •• · kayıtlı değil",
    "uygun": "kurum",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "banka",
+    "odul"
+   ]
   },
   {
    "id": "G10",
@@ -98,7 +127,10 @@
    "ad": "Kargo firması",
    "alt": "bildirim@kargofirmasi.com.tr · daha önce yazıştığın adres",
    "uygun": "kurum",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kargo"
+   ]
   },
   {
    "id": "G11",
@@ -107,7 +139,10 @@
    "ad": "İSPARK Ödeme",
    "alt": "Otopark direğine yapıştırılmış QR etiketi",
    "uygun": "kurum",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "G12",
@@ -116,7 +151,10 @@
    "ad": "+90 5•• ••• •• ••",
    "alt": "Kayıtlı değil, profil fotoğrafı yok",
    "uygun": "hepsi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "genel"
+   ]
   },
   {
    "id": "G13",
@@ -125,7 +163,10 @@
    "ad": "+44 7••• ••••••",
    "alt": "Yurt dışı numara",
    "uygun": "hepsi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "genel"
+   ]
   },
   {
    "id": "G14",
@@ -134,7 +175,10 @@
    "ad": "{SAG}",
    "alt": "Yıllardır takip ettiğin hesap",
    "uygun": "kisi",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G15",
@@ -143,7 +187,11 @@
    "ad": "\"Savcılıktan arıyorum\"",
    "alt": "Gizli numara",
    "uygun": "kurum",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "devlet",
+    "banka"
+   ]
   },
   {
    "id": "G16",
@@ -152,7 +200,10 @@
    "ad": "Kurye",
    "alt": "+90 5•• ••• •• •• · kayıtlı değil",
    "uygun": "hepsi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "kargo"
+   ]
   },
   {
    "id": "G17",
@@ -161,7 +212,10 @@
    "ad": "{SAG}",
    "alt": "Kayıtlı numara",
    "uygun": "kisi",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G18",
@@ -170,7 +224,10 @@
    "ad": "{SAG}",
    "alt": "Kayıtlı numara",
    "uygun": "kisi",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G19",
@@ -179,7 +236,10 @@
    "ad": "{SAG}",
    "alt": "Kayıtlı numara · aile grubundan",
    "uygun": "kisi",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G20",
@@ -188,7 +248,10 @@
    "ad": "{SAG}",
    "alt": "Kayıtlı numara",
    "uygun": "kisi",
-   "zayif": 0
+   "zayif": 0,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G21",
@@ -197,7 +260,10 @@
    "ad": "{SAG}",
    "alt": "\"Yeni numaram bu\" · kayıtlı değil",
    "uygun": "kisi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G22",
@@ -206,7 +272,10 @@
    "ad": "{SAG}",
    "alt": "Arkadaşının telefonundan yazıyor",
    "uygun": "kisi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G23",
@@ -215,7 +284,10 @@
    "ad": "{SAG}",
    "alt": "Yeni açılmış hesap, aynı fotoğraf",
    "uygun": "kisi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "G24",
@@ -224,7 +296,36 @@
    "ad": "{SAG}",
    "alt": "İş yerinin telefonundan arıyor",
    "uygun": "kisi",
-   "zayif": 1
+   "zayif": 1,
+   "konu": [
+    "kisi"
+   ]
+  },
+  {
+   "id": "G28",
+   "sinif": "kurum_k",
+   "kanal": "bildirim",
+   "ad": "Instagram",
+   "alt": "Uygulama bildirimi",
+   "uygun": "kurum",
+   "zayif": 0,
+   "konu": [
+    "sosyal",
+    "odul"
+   ]
+  },
+  {
+   "id": "G29",
+   "sinif": "kurum_t",
+   "kanal": "instagram",
+   "ad": "Instagram Destek",
+   "alt": "Doğrulanmamış hesap · mesaj isteği",
+   "uygun": "kurum",
+   "zayif": 1,
+   "konu": [
+    "sosyal",
+    "odul"
+   ]
   }
  ],
  "bahane": [
@@ -236,7 +337,12 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Hesabınızda şüpheli bir giriş var. 30 dakika içinde işlem yapmazsanız hesabınız kapatılacak.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "banka",
+    "devlet",
+    "sosyal"
+   ]
   },
   {
    "id": "B02",
@@ -246,7 +352,10 @@
    "hitap": "semt",
    "metin_hedefli": "{VITRIN} adresinize gelen kargonuz adres eksikliği nedeniyle iade ediliyor. Bugün son gün.",
    "metin": "Kargonuz adres eksikliği nedeniyle iade ediliyor. Bugün son gün.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kargo"
+   ]
   },
   {
    "id": "B03",
@@ -256,7 +365,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Mezarlık yer tahsis bedeliniz gecikmede, ödenmezse kayıt iptal edilecek.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "B04",
@@ -266,7 +378,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Kartınıza 2.750 TL iade tanımlandı. Bugün onaylamazsanız iptal olacak.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "banka"
+   ]
   },
   {
    "id": "B05",
@@ -275,8 +390,12 @@
    "zayif_tur": "korku",
    "hitap": null,
    "metin_hedefli": null,
-   "metin": "Adınıza açılan bir hesap dolandırıcılık soruşturmasında kullanılmış.",
-   "tema": null
+   "metin": "T.C. kimlik no {TC} adına açılan bir hesap dolandırıcılık soruşturmasında kullanılmış.",
+   "tema": null,
+   "konu": [
+    "devlet",
+    "banka"
+   ]
   },
   {
    "id": "B06",
@@ -286,7 +405,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Trafik cezanız ödenmezse ehliyetiniz askıya alınacak.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "devlet"
+   ]
   },
   {
    "id": "B07",
@@ -296,7 +418,11 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Tebrikler! Çekilişte son model telefon kazandınız.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "odul",
+    "kisi"
+   ]
   },
   {
    "id": "B08",
@@ -306,7 +432,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Telefonum suya düştü, çok acil bir şey lazım.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B09",
@@ -316,7 +445,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Kaza geçirdim, hastanedeyim. Kimseye söyleme, merak etmesinler.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B10",
@@ -326,7 +458,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Mavi tık başvurunuz onaylandı, son bir adım kaldı.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "sosyal"
+   ]
   },
   {
    "id": "B11",
@@ -336,7 +471,10 @@
    "hitap": "okul",
    "metin_hedefli": "{VITRIN} velilerinin dikkatine: servis ücreti bugün yatmazsa öğrenci servise alınmayacak.",
    "metin": "Sayın velimiz: servis ücreti bugün yatmazsa öğrenci servise alınmayacak.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "okul"
+   ]
   },
   {
    "id": "B12",
@@ -346,7 +484,10 @@
    "hitap": "semt",
    "metin_hedefli": "{VITRIN} bölgesindeki abonelerimize: borcunuz nedeniyle suyunuz yarın kesilecek.",
    "metin": "Sayın abonemiz: borcunuz nedeniyle suyunuz yarın kesilecek.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "B13",
@@ -356,7 +497,11 @@
    "hitap": "takim",
    "metin_hedefli": "{VITRIN} taraftarına özel: derbi bileti yarı fiyatına, yalnızca bir saat!",
    "metin": "Taraftara özel: derbi bileti yarı fiyatına, yalnızca bir saat!",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "odul",
+    "kisi"
+   ]
   },
   {
    "id": "B14",
@@ -366,7 +511,10 @@
    "hitap": "dogum_gunu",
    "metin_hedefli": "Doğum gününüz {VITRIN} için size 500 TL hediye çeki tanımlandı, bugün son gün.",
    "metin": "Size özel 500 TL hediye çeki tanımlandı, bugün son gün.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "odul"
+   ]
   },
   {
    "id": "B15",
@@ -376,7 +524,10 @@
    "hitap": "semt",
    "metin_hedefli": "{VITRIN} Devlet Hastanesi randevunuz yarın saat 10.30’da.",
    "metin": "Hastane randevunuz yarın saat 10.30’da.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "saglik"
+   ]
   },
   {
    "id": "B16",
@@ -386,7 +537,10 @@
    "hitap": "semt",
    "metin_hedefli": "{VITRIN} adresinize gelecek siparişiniz kargoya verildi.",
    "metin": "Siparişiniz kargoya verildi.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kargo"
+   ]
   },
   {
    "id": "B17",
@@ -396,7 +550,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Aylık hesap özetiniz hazır.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "banka"
+   ]
   },
   {
    "id": "B18",
@@ -406,7 +563,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Yarın 09.00-17.00 arasında planlı su kesintisi var.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "B19",
@@ -416,7 +576,11 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "İstanbulkart’ınıza otomatik yükleme yapıldı.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "sehir",
+    "banka"
+   ]
   },
   {
    "id": "B20",
@@ -426,7 +590,12 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Şifre değiştirme talebiniz alındı. Siz yapmadıysanız bize bildirin.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "banka",
+    "devlet",
+    "sosyal"
+   ]
   },
   {
    "id": "B21",
@@ -436,7 +605,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Anneciğim, akşama size geliyoruz.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B22",
@@ -446,7 +618,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Markete uğradım, fişi atıyorum.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B23",
@@ -456,7 +631,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Bayramda Kadıköy’de buluşalım mı?",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B24",
@@ -466,7 +644,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Telefonumu değiştirdim, bu numarayı da kaydet.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B25",
@@ -476,7 +657,10 @@
    "hitap": "is_yeri",
    "metin_hedefli": "{VITRIN} ekibi olarak doğum günü sürprizi için para topluyoruz.",
    "metin": "Doğum günü sürprizi için para topluyoruz.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B26",
@@ -486,7 +670,10 @@
    "hitap": null,
    "metin_hedefli": null,
    "metin": "Dükkâna yeni mal geldi, bir uğra.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B27",
@@ -496,7 +683,10 @@
    "hitap": "okul",
    "metin_hedefli": "{VITRIN} veli toplantısı perşembe 18.00’de.",
    "metin": "Veli toplantısı perşembe 18.00’de.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "okul"
+   ]
   },
   {
    "id": "B28",
@@ -506,7 +696,10 @@
    "hitap": "is_yeri",
    "metin_hedefli": "{VITRIN} servisi bugün erken kalkıyor.",
    "metin": "Servis bugün erken kalkıyor.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B29",
@@ -516,7 +709,10 @@
    "hitap": "evcil",
    "metin_hedefli": "{VITRIN} için aşı randevusunu aldım.",
    "metin": "Kedinin aşı randevusunu aldım.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "B30",
@@ -526,7 +722,63 @@
    "hitap": "semt",
    "metin_hedefli": "{VITRIN} muhtarlığından duyuru: yarın mahallede ilaçlama var.",
    "metin": "Muhtarlıktan duyuru: yarın mahallede ilaçlama var.",
-   "tema": null
+   "tema": null,
+   "konu": [
+    "sehir",
+    "kisi"
+   ]
+  },
+  {
+   "id": "B31",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Tahlil sonuçlarınız çıktı.",
+   "tema": null,
+   "konu": [
+    "saglik"
+   ]
+  },
+  {
+   "id": "B32",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "acele",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Randevunuz teyit edilmezse bugün iptal edilecek.",
+   "tema": null,
+   "konu": [
+    "saglik"
+   ]
+  },
+  {
+   "id": "B33",
+   "uygun": "kurum",
+   "zayif": 1,
+   "zayif_tur": "korku",
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Hesabınız telif ihlali nedeniyle 24 saat içinde kapatılacak.",
+   "tema": null,
+   "konu": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "B34",
+   "uygun": "kurum",
+   "zayif": 0,
+   "zayif_tur": null,
+   "hitap": null,
+   "metin_hedefli": null,
+   "metin": "Paketiniz yarın 09.00-18.00 arasında teslim edilecek.",
+   "tema": null,
+   "konu": [
+    "kargo"
+   ]
   }
  ],
  "istek": [
@@ -544,7 +796,10 @@
     "tanidik_k": "olta",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "genel"
+   ]
   },
   {
    "id": "I02",
@@ -560,7 +815,10 @@
     "tanidik_k": "olta",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "I03",
@@ -576,7 +834,10 @@
     "tanidik_k": "olta",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "banka"
+   ]
   },
   {
    "id": "I04",
@@ -592,14 +853,17 @@
     "tanidik_k": "olta",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "odul"
+   ]
   },
   {
    "id": "I05",
    "tur": "para",
    "uygun": "kisi",
    "hesap": "banka",
-   "metin": "Şu IBAN’a 4.500 TL atar mısın? Akşam sana veririm.",
+   "metin": "4.500 TL atar mısın? Akşam sana veririm. IBAN: {IBAN}",
    "kanca": 1,
    "tablo": {
     "kurum_k": "olta",
@@ -608,14 +872,17 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "I06",
    "tur": "para",
    "uygun": "kurum",
    "hesap": "banka",
-   "metin": "Güvenliğiniz için birikiminizi “güvenli hesaba” aktarmanız gerekiyor.",
+   "metin": "Güvenliğiniz için birikiminizi şu “güvenli hesaba” aktarın: {IBAN}",
    "kanca": 1,
    "tablo": {
     "kurum_k": "olta",
@@ -624,14 +891,18 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "banka",
+    "devlet"
+   ]
   },
   {
    "id": "I07",
    "tur": "para",
    "uygun": "kisi",
    "hesap": "banka",
-   "metin": "Market parasını bana IBAN’dan gönderir misin?",
+   "metin": "Market parasını şu hesaba gönderir misin? {IBAN}",
    "kanca": 1,
    "tablo": {
     "kurum_k": "olta",
@@ -640,7 +911,10 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "I08",
@@ -656,14 +930,18 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "banka",
+    "devlet"
+   ]
   },
   {
    "id": "I09",
    "tur": "para",
    "uygun": "kisi",
    "hesap": "banka",
-   "metin": "Hediye için 200 TL topluyoruz, payını şu hesaba atar mısın?",
+   "metin": "Hediye için 200 TL topluyoruz, payını şu hesaba atar mısın? {IBAN}",
    "kanca": 1,
    "tablo": {
     "kurum_k": "olta",
@@ -672,7 +950,10 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "I10",
@@ -689,6 +970,9 @@
     "tanidik_y": "olta"
    },
    "kalkan": false,
+   "konu": [
+    "sehir"
+   ],
    "gizli_iz": {
     "gorunen": "bit.ly/odeme-24",
     "dogrulaninca": "ispark-odeme.net"
@@ -709,6 +993,9 @@
     "tanidik_y": "olta"
    },
    "kalkan": false,
+   "konu": [
+    "kisi"
+   ],
    "gizli_iz": {
     "gorunen": "tinyurl.com/aile-foto",
     "dogrulaninca": "instagram-giris.co"
@@ -728,7 +1015,10 @@
     "tanidik_k": "olta",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "devlet"
+   ]
   },
   {
    "id": "I13",
@@ -744,7 +1034,10 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "devlet"
+   ]
   },
   {
    "id": "I14",
@@ -760,7 +1053,10 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "I15",
@@ -776,7 +1072,10 @@
     "tanidik_k": "say",
     "tanidik_y": "olta"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "sehir"
+   ]
   },
   {
    "id": "I16",
@@ -792,7 +1091,10 @@
     "tanidik_k": "say",
     "tanidik_y": "say"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "genel"
+   ]
   },
   {
    "id": "I17",
@@ -808,7 +1110,10 @@
     "tanidik_k": "say",
     "tanidik_y": "say"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "genel"
+   ]
   },
   {
    "id": "I18",
@@ -824,7 +1129,10 @@
     "tanidik_k": "gercek",
     "tanidik_y": "gercek"
    },
-   "kalkan": true
+   "kalkan": true,
+   "konu": [
+    "banka"
+   ]
   },
   {
    "id": "I19",
@@ -840,7 +1148,10 @@
     "tanidik_k": "gercek",
     "tanidik_y": "gercek"
    },
-   "kalkan": true
+   "kalkan": true,
+   "konu": [
+    "devlet"
+   ]
   },
   {
    "id": "I20",
@@ -856,7 +1167,10 @@
     "tanidik_k": "gercek",
     "tanidik_y": "gercek"
    },
-   "kalkan": true
+   "kalkan": true,
+   "konu": [
+    "kargo"
+   ]
   },
   {
    "id": "I21",
@@ -872,7 +1186,10 @@
     "tanidik_k": "gercek",
     "tanidik_y": "gercek"
    },
-   "kalkan": true
+   "kalkan": true,
+   "konu": [
+    "saglik"
+   ]
   },
   {
    "id": "I22",
@@ -888,7 +1205,10 @@
     "tanidik_k": "say",
     "tanidik_y": "say"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "kisi"
+   ]
   },
   {
    "id": "I23",
@@ -904,7 +1224,17 @@
     "tanidik_k": "say",
     "tanidik_y": "say"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "banka",
+    "kargo",
+    "devlet",
+    "sehir",
+    "saglik",
+    "okul",
+    "sosyal",
+    "odul"
+   ]
   },
   {
    "id": "I24",
@@ -920,7 +1250,185 @@
     "tanidik_k": "say",
     "tanidik_y": "say"
    },
-   "kalkan": false
+   "kalkan": false,
+   "konu": [
+    "genel"
+   ]
+  },
+  {
+   "id": "I27",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Ödemeyi buradan yapın: eokul-odeme.com",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "okul"
+   ]
+  },
+  {
+   "id": "I28",
+   "tur": "uygulama",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Ayrıntılar e-Okul uygulamanızda, Duyurular bölümünde.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "gercek",
+    "kurum_t": "gercek",
+    "bilinmeyen": "gercek",
+    "tanidik_k": "gercek",
+    "tanidik_y": "gercek"
+   },
+   "kalkan": true,
+   "konu": [
+    "okul"
+   ]
+  },
+  {
+   "id": "I29",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Randevunuzu onaylayın: mhrs-randevu.net",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "saglik"
+   ]
+  },
+  {
+   "id": "I30",
+   "tur": "para",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Borcunuzu bugün şu hesaba yatırın: {IBAN}",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "say",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "sehir"
+   ]
+  },
+  {
+   "id": "I31",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "eposta",
+   "metin": "Adresinizi güncelleyin: kargo-adres.info",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "kargo"
+   ]
+  },
+  {
+   "id": "I32",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "banka",
+   "metin": "Hesabınızı doğrulayın: bankan-guvenlik.com",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "banka"
+   ]
+  },
+  {
+   "id": "I33",
+   "tur": "link_taklit",
+   "uygun": "kurum",
+   "hesap": "sosyal",
+   "metin": "Rozet için giriş yapın: instagram-destek.com",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "I34",
+   "tur": "uygulama",
+   "uygun": "kurum",
+   "hesap": "sosyal",
+   "metin": "Uygulamanızda Ayarlar › Güvenlik bölümüne bakın.",
+   "kanca": 0,
+   "tablo": {
+    "kurum_k": "gercek",
+    "kurum_t": "gercek",
+    "bilinmeyen": "gercek",
+    "tanidik_k": "gercek",
+    "tanidik_y": "gercek"
+   },
+   "kalkan": true,
+   "konu": [
+    "sosyal"
+   ]
+  },
+  {
+   "id": "I35",
+   "tur": "link_taklit",
+   "uygun": "hepsi",
+   "hesap": "sosyal",
+   "metin": "Hediyenizi buradan alın: kisa.link/hediye",
+   "kanca": 1,
+   "tablo": {
+    "kurum_k": "olta",
+    "kurum_t": "olta",
+    "bilinmeyen": "olta",
+    "tanidik_k": "olta",
+    "tanidik_y": "olta"
+   },
+   "kalkan": false,
+   "konu": [
+    "odul"
+   ],
+   "gizli_iz": {
+    "gorunen": "kisa.link/hediye",
+    "dogrulaninca": "hediye-kazan.club"
+   }
   }
  ],
  "temalar": [
@@ -937,7 +1445,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Sepetinizdeki ürün %70 indirimde, stokta 3 adet kaldı!",
-     "tema": "T1"
+     "tema": "T1",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T1B2",
@@ -947,7 +1458,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Kara Cuma’ya özel: kayıtlı kartınızla tek tıkla ödeyin.",
-     "tema": "T1"
+     "tema": "T1",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T1B3",
@@ -957,7 +1471,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Siparişiniz gümrükte bekliyor, vergi ödenmezse iade edilecek.",
-     "tema": "T1"
+     "tema": "T1",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T1B4",
@@ -967,7 +1484,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Siparişiniz yola çıktı, yarın teslim edilecek.",
-     "tema": "T1"
+     "tema": "T1",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T1B5",
@@ -977,7 +1497,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "İade talebiniz onaylandı, tutar 3 iş günü içinde hesabınızda.",
-     "tema": "T1"
+     "tema": "T1",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T1B6",
@@ -987,7 +1510,10 @@
      "hitap": "semt",
      "metin_hedefli": "{VITRIN} şubemizde indirim başladı.",
      "metin": "Size en yakın şubemizde indirim başladı.",
-     "tema": "T1"
+     "tema": "T1",
+     "konu": [
+      "genel"
+     ]
     }
    ]
   },
@@ -1004,7 +1530,10 @@
      "hitap": "okul",
      "metin_hedefli": "{VITRIN} kayıt yenileme ücreti bugün yatırılmalı.",
      "metin": "Kayıt yenileme ücreti bugün yatırılmalı.",
-     "tema": "T2"
+     "tema": "T2",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T2B2",
@@ -1014,7 +1543,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Burs başvurunuz kabul edildi, son bir adım kaldı.",
-     "tema": "T2"
+     "tema": "T2",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T2B3",
@@ -1024,7 +1556,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Kitap setiniz hazır, kapıda ödemeli gönderim için bugün son gün.",
-     "tema": "T2"
+     "tema": "T2",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T2B4",
@@ -1034,7 +1569,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Ders programı e-Okul’da yayımlandı.",
-     "tema": "T2"
+     "tema": "T2",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T2B5",
@@ -1044,7 +1582,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Okul önlüklerini birlikte alalım mı?",
-     "tema": "T2"
+     "tema": "T2",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T2B6",
@@ -1054,7 +1595,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Servis güzergâhı değişti, yeni kalkış saati 07.15.",
-     "tema": "T2"
+     "tema": "T2",
+     "konu": [
+      "genel"
+     ]
     }
    ]
   },
@@ -1071,7 +1615,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Bayram ikramiyeniz hesabınıza yatırılmak üzere bekliyor.",
-     "tema": "T3"
+     "tema": "T3",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T3B2",
@@ -1081,7 +1628,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Otobüs biletinde son 2 koltuk kaldı, hemen alın!",
-     "tema": "T3"
+     "tema": "T3",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T3B3",
@@ -1091,7 +1641,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Bağışınız için son gün bugün.",
-     "tema": "T3"
+     "tema": "T3",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T3B4",
@@ -1101,7 +1654,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Bayramda annemlere gidiyoruz, siz de gelin.",
-     "tema": "T3"
+     "tema": "T3",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T3B5",
@@ -1111,7 +1667,10 @@
      "hitap": null,
      "metin_hedefli": null,
      "metin": "Bayram boyunca toplu taşıma ücretsiz.",
-     "tema": "T3"
+     "tema": "T3",
+     "konu": [
+      "genel"
+     ]
     },
     {
      "id": "T3B6",
@@ -1121,7 +1680,10 @@
      "hitap": "is_yeri",
      "metin_hedefli": "{VITRIN} bayramda kapalı olacak.",
      "metin": "Dükkân bayramda kapalı olacak.",
-     "tema": "T3"
+     "tema": "T3",
+     "konu": [
+      "genel"
+     ]
     }
    ]
   }
@@ -1852,7 +2414,10 @@
     "ad": "{SAG}",
     "alt": "Sesli mesaj · kayıtlı olmayan numara · ses tıpatıp aynı",
     "uygun": "kisi",
-    "zayif": 1
+    "zayif": 1,
+    "konu": [
+     "kisi"
+    ]
    },
    {
     "id": "G26",
@@ -1861,7 +2426,10 @@
     "ad": "{SAG}",
     "alt": "Görüntülü arama · kamera bulanık",
     "uygun": "kisi",
-    "zayif": 1
+    "zayif": 1,
+    "konu": [
+     "kisi"
+    ]
    },
    {
     "id": "G27",
@@ -1870,7 +2438,10 @@
     "ad": "Bankan",
     "alt": "guvenlik@bankan-tr.com · logolu, yazım hatasız",
     "uygun": "kurum",
-    "zayif": 1
+    "zayif": 1,
+    "konu": [
+     "banka"
+    ]
    }
   ],
   "istek": [
@@ -1889,6 +2460,9 @@
      "tanidik_y": "olta"
     },
     "kalkan": false,
+    "konu": [
+     "devlet"
+    ],
     "gizli_iz": {
      "gorunen": "kisa.link/belge",
      "dogrulaninca": "turkiye-gov.com.tr"
@@ -1909,6 +2483,9 @@
      "tanidik_y": "olta"
     },
     "kalkan": false,
+    "konu": [
+     "kisi"
+    ],
     "gizli_iz": {
      "gorunen": "t.ly/v1d",
      "dogrulaninca": "faceb00k-login.net"
@@ -1953,6 +2530,6 @@
   }
  },
  "istatistik": {
-  "olta_orani": 0.644
+  "olta_orani": 0.662
  }
 }

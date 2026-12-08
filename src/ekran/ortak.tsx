@@ -7,6 +7,7 @@ import type { Makbuz, OdaMeta } from '../hakem/depo';
 import type { Uye } from '../ag/kanal';
 import { sunucuSimdi } from '../ag/kanal';
 import { EVRE_AD } from './metinler';
+import { Portre } from './gorseller';
 
 export type OdaBaglami = {
   kod: string;
@@ -52,10 +53,12 @@ export const sureYaz = (sn: number) => `${Math.floor(sn / 60)}:${String(sn % 60)
 export const oyuncuAdi = (d: Durum, id: string | null | undefined) => d.oyuncular.find((p) => p.id === id)?.ad ?? '?';
 
 const AVATAR_RENK = ['#B9A9D0', '#BBD0DA', '#F0DC9E', '#C9D8B6', '#E9C3B5'];
-export function Avatar({ ad, koltuk, bagli, boyut = 44 }: { ad: string; koltuk: number; bagli?: boolean; boyut?: number }) {
+/** A player's avatar: the character's portrait once chosen, otherwise the name's initial. */
+export function Avatar({ ad, koltuk, bagli, boyut = 44, karakter }: { ad: string; koltuk: number; bagli?: boolean; boyut?: number; karakter?: string | null }) {
+  const portre = <Portre karakter={karakter} boyut={boyut} />;
   return (
     <div class="avatar" style={{ background: AVATAR_RENK[koltuk % 5], width: boyut, height: boyut }}>
-      {ad.charAt(0).toLocaleUpperCase('tr')}
+      {karakter ? portre : ad.charAt(0).toLocaleUpperCase('tr')}
       {bagli !== undefined && <i class={`nokta${bagli ? '' : ' yok'}`} />}
     </div>
   );
@@ -80,18 +83,20 @@ export const Ikon = {
   yildiz: (b?: number) => <svg width={b ?? 20} height={b ?? 20} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" /></svg>,
   tik: (b?: number) => <S boyut={b}><path d="M5 12l5 5L20 7" /></S>,
   carpi: (b?: number) => <S boyut={b}><path d="M6 6l12 12M18 6L6 18" /></S>,
+  mercek: (b?: number) => <S boyut={b}><circle cx="10" cy="10" r="6.5" /><path d="M15 15l6 6" /><path d="M7 8.5a3.5 3.5 0 0 1 3-2" /></S>,
   telefon: (b?: number) => <S boyut={b}><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></S>,
 };
 export const HESAP_IKON = { eposta: Ikon.zarf, banka: Ikon.banka, sosyal: Ikon.kamera };
 
 // ---------------------------------------------------------------- top pill
-export function UstHap({ sag, ton }: { sag?: string; ton?: '' | 'acil' | 'mavi' }) {
+export type HapTonu = '' | 'uyari' | 'yesil' | 'gri' | 'kirmizi';
+export function UstHap({ sag, ton }: { sag?: string; ton?: HapTonu }) {
   const { durum } = useOda();
   const kalan = useKalan();
   let metin = sag;
-  let renk = ton ?? '';
+  let renk: HapTonu = ton ?? '';
   if (metin === undefined) {
-    if (kalan !== null && durum.evre !== 'lobi') { metin = sureYaz(kalan); if (kalan <= 10) renk = 'acil'; }
+    if (kalan !== null && durum.evre !== 'lobi') { metin = sureYaz(kalan); if (kalan <= 10) renk = 'uyari'; }
     else metin = durum.evre === 'lobi' ? 'Lobi' : `Gün ${durum.gun + 1}`;
   }
   return (

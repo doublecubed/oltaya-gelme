@@ -110,7 +110,21 @@ Template:
   4. **Hijack message:** when an account falls, the player's name joins a queue. The next message sent to another player comes from that name on WhatsApp with "new number", using pretext B08 and a money request (I05, I07 or I09). It is always a scam and is not targeted. Asking ("Sor") goes to the hijacked player, whose truthful answer is "I didn't write it". Recovering all of a player's accounts removes them from the queue.
   5. **Asking:** "Sor" is allowed when the sender is a player (the `{SAG}` player or a hijacked player), not for targeted messages, at most once per message. The asked player sees the truth privately and answers with a button.
   6. **Evening steps:** reading and the first guess are one step (`tahmin`); `sesliOkudum` is dropped. A decision requires a guess or the guess timeout. The target may end the discussion early (`kararaGec`). The lens step ends with `devam` or a timeout. The hidden trace is shown only after Verify (GDD).
-  7. **Characters:** Deniz's 45 s and Nermin's free Verify use the message channel (`kanal`). Mert's extra word applies to pretexts B02 and B16 and senders G05, G10 and G16 (OI-016). Day card D07 gives +2 for the evening's first blocked scam.
+  7. **Characters:** Deniz's 45 s and Nermin's free Verify use the message channel (`kanal`). Mert's extra word applies to pretexts B02 and B16 and senders G05, G10 and G16 (OI-016; since D-014, any card with the `kargo` topic). Day card D07 gives +2 for the evening's first blocked scam.
   8. **Endings:** the index is clamped to 0..12. Reaching 0 ends the game at once (at a decision or at night). After the last night the group wins if the task target is reached.
 - Consequences: Each interpretation is easy to change in `src/motor/uygula.ts` if the designer disagrees.
 - GDD deviation: interpretations, not deviations; item 1 merges the GDD's `paylas` action into `gorevYap`, and item 6 removes `sesliOkudum` and `mercekAc`.
+
+## D-014: Changes from the first playtest (team feedback and coherent messages)
+- Date: 2026-12-08 · Status: Proposed (asked for by the team; designer to confirm with OI-018)
+- Context: The first friends' playtest (7 Dec) showed incoherent messages (OI-022), and the team listed eight problems ([oltaya-gelme-feedback.md](oltaya-gelme-feedback.md)).
+- Decision:
+  1. **Coherent messages:** sender, pretext and request must share a topic (`konu`); see technical spec §13. New cards fill the topics that became thin: senders G28 Instagram (registered) and G29 Instagram Destek (imitation); pretexts B31–B34 (health, social, parcel); requests I27–I35 (a scam and a safe request for school, health, city, parcel, bank, social, prize). Deck sizes become 26 / 34 / 33. The optional "mismatch is a scam signal" idea is not built.
+  2. **Fake personal data:** messages show generated IBANs, T.C. numbers and codes that can never be valid (IBAN check digits fail mod-97, T.C. numbers fail the checksum). Code-stealing requests come with the real service's code SMS ("Doğrulama kodunuz … Bu kodu kimseyle paylaşmayın.").
+  3. **Evening order:** the target reads the message alone and guesses first; then it appears on everyone's screen (GDD: the target reads it aloud, then guesses). Other players see it inside a "screen share" frame, and the lens for non-targets as a "screenshot".
+  4. **First guess:** two large buttons under the message instead of a keyboard suggestion bar; the decorative keyboard is removed.
+  5. **Lens:** a neutral frosted layer with a big lens and "Öğrenmek için tıkla", opened with a tap (GDD: red layer, press and hold).
+  6. **Colours:** red only for olta, green only for gerçek. Decision buttons: Uy green, Doğrula grey, Engelle ve bildir red (GDD: Uy red, Doğrula blue, Engelle black). Result rows use ▲/▼ instead of colour; general buttons are ink. Colour-blind safety: every decision button also has an icon and a label, and the stamp says OLTA / GERÇEK in words (GDD accessibility note on red-green contrast).
+  7. **Pictures:** SVG portraits for the five characters and icons for the six Showcase items.
+- Consequences: Olta rate 64.4% → 66.2% (target 55–68%). Smoke simulation, 300 games × 4 players: careful 84% (was 82%), block-all 59% (55%), verify-all 12% (11%), obey-all 0%. Closes OI-016 and OI-022.
+- GDD deviation: yes, items 1 (card counts, generator), 3, 4, 5 and 6 (GDD "Kurallar → Akşam", "Ekranlar", "Görsel dil").

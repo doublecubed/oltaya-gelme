@@ -46,7 +46,8 @@ src/
     durum.ts          state types (public, private, referee-only)
     eylem.ts          action types and rejection codes
     uygula.ts         uygula(oyun, eylem, kartlar) -> new oyun | rejection; yeniOyun()
-    mesaj.ts          message builder, verdict (hüküm), Golden Rule, text rendering
+    mesaj.ts          message builder (topic-aware), verdict (hüküm), Golden Rule, text rendering
+    sahte.ts          fake IBAN / T.C. number / one-time code for message texts (never valid)
     normal.ts         restores the full state shape after a database round trip
     rng.ts            mulberry32; the whole state is one integer
     kartlar.ts        types for kartlar.json + id index
@@ -153,7 +154,7 @@ Notes:
 Notes:
 - **Password strength** is 0..3 and a password has `parola + 1` words. Level 0 is "weak" for night scans. A character's first password word comes from their Showcase (pet, team or district), as in the GDD's character cards.
 - **Task hand:** each player holds two task cards (the current one and the next, as in the day-screen design) and draws a replacement after doing one.
-- **Message text is rendered by the referee** (placeholders filled in) and stored as `MesajMetni`. The target gets it in `ozel`. Everyone else gets it in `durum.aktifMesaj.metin` after the first guess, and never for targeted messages.
+- **Message text is rendered by the referee** (placeholders filled in) and stored as `MesajMetni`. The target gets it in `ozel`. Everyone else gets it in `durum.aktifMesaj.metin` after the first guess, and never for targeted messages. `MesajMetni.kodBildirimi` (`{kimden, metin}` or `null`) carries the real service's code SMS shown above a code-stealing request (D-014).
 - **Result codes:** `durum.aktifMesaj.sonuc` holds codes such as `endeks-1`, `hesapDustu:banka`, `gorev+1`, `yarinEksik`, `bedavaDogrula`, `kelime+1`. The UI turns them into Turkish sentences.
 - **Database round trip:** RTDB drops `null`, empty arrays and empty objects. Everything read back from the database goes through `normallestir()` ([src/motor/normal.ts](../src/motor/normal.ts)) before it reaches the engine or the screens.
 
@@ -267,6 +268,9 @@ Members are users for whom `odalar/{kod}/uyeler/{auth.uid}` exists. In server mo
 
 - `veri/kartlar.json` is the source. It is edited only through `veri/build_cards.py`, never by hand.
 - The client imports a typed copy. Its schema version (`surum`, currently `0.3.0`) is checked when the app loads.
+- **Topic tags (D-014).** Every sender, pretext and request has `konu: string[]` from `banka, kargo, devlet, sehir, saglik, okul, sosyal, odul, kisi, genel`; `genel` matches any topic. The builder (`mesajKur`, mirrored by `mesaj_uret` in the Python script) draws a sender, then a pretext that fits it (`uygun`) and shares a topic, then a request that fits and shares a topic with both. If a topic filter is empty it falls back to the fit-only filter; the build checks make that unreachable (every sender has ≥ 2 pretexts, every sender + pretext pair ≥ 2 requests, every registered institution can send both a scam and a real message). Mert's ability uses the `kargo` topic.
+- **Placeholders.** `{SAG}` (next player's name), `{VITRIN}` (a Showcase value), and since D-014 `{IBAN}`, `{TC}`, `{KOD}`, which the engine fills from the seeded RNG with values that can never be valid (`src/motor/sahte.ts`: IBAN check digits fail mod-97, T.C. numbers fail the checksum). No placeholder may carry a suffix; the build script checks this.
+- Message deck sizes are 26 senders / 34 pretexts / 33 requests (GDD: 24 / 30 / 24; D-014).
 - In server mode, truth tables (`tablo`, `kanca`, `gizli_iz.dogrulaninca`) move into a server-only file (OI-008).
 
 ## 14. UI implementation notes
@@ -277,7 +281,10 @@ These follow GDD "Ekranlar" and the [design handoff notes](design_handoff.md):
 - On screens wider than 600 px, centre the phone-sized layout. A real desktop layout is an open issue (OI-007).
 - Fonts are self-hosted: Inter for the screens that imitate a phone, Fraunces and IBM Plex Sans for the game's own screens. Latin and Latin-ext subsets only.
 - Never attach a Turkish suffix to a variable name in UI strings. Write "Sıra sende, Elif" ("Your turn, Elif"), not "Elif'in sırası" ("Elif's turn").
-- Body text is at least 16 px, strip text 17 px, with text scaling up to 130%. Honour `prefers-reduced-motion`. Provide a button alternative to the press-and-hold lens.
+- Body text is at least 16 px, strip text 17 px, with text scaling up to 130%. Honour `prefers-reduced-motion`. The lens opens with a tap ("Öğrenmek için tıkla", D-014), plus a text button.
+- **Colour meaning (D-014):** red means olta, green means gerçek, nothing else uses them. Decision buttons: Uy green, Doğrula grey, Engelle ve bildir red, each with an icon. General calls to action are ink (`btn koyu`).
+- **Other players' phones** (the table view and the lens for non-targets) sit inside a "screen share" / "screenshot" frame (`PaylasimCercevesi`), so they never look like your own messages.
+- Character portraits and Showcase icons are SVG drawn in code (`src/ekran/gorseller.tsx`).
 
 ## 15. Testing
 

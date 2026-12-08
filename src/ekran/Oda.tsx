@@ -124,7 +124,7 @@ export function Oda({ kod }: { kod: string }) {
         <p class="soluk">Odaya katılıyorsun: <b>{kod}</b></p>
         <label class="kucuk soluk" for="ad">Adın</label>
         <input id="ad" class="girdi" maxLength={20} value={ad} onInput={(e) => setAd((e.target as HTMLInputElement).value)} />
-        <button class="btn kirmizi buyuk tam mt" disabled={!ad.trim()} onClick={() => {
+        <button class="btn koyu buyuk tam mt" disabled={!ad.trim()} onClick={() => {
           kalici.setItem(AD_ANAHTARI, ad.trim().slice(0, 20));
           katil(ad.trim().slice(0, 20));
         }}>Katıl</button>

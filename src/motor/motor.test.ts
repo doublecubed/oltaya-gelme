@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { KD } from '../veri/kartlar';
-import { hukum, mesajKur } from './mesaj';
+import { hukum, kargoMu, konuUyar, mesajKur } from './mesaj';
 import { rngYeni } from './rng';
+import { ibanGecerli, sahteDoldur, sahteIban, sahteKod, sahteTc, tcGecerli } from './sahte';
 import { uygula, yeniOyun } from './uygula';
 import { normallestir } from './normal';
 import type { Eylem, EylemGovdesi } from './eylem';
@@ -52,13 +53,52 @@ describe('hüküm', () => {
     // imitation (1) + fear (1) + info (1) = 3 -> scam
     expect(hukum(g('G07'), b('B01'), i('I16'))).toBe(true);
   });
-  it('the real deck is roughly 64% scams', () => {
+  it('messages are coherent: sender, pretext and request share a topic (D-014)', () => {
+    const r = rngYeni(11);
+    for (let k = 0; k < 20000; k++) {
+      const m = mesajKur(r, KD);
+      expect(konuUyar(m.g.konu, m.b.konu)).toBe(true);
+      expect(konuUyar(m.g.konu, m.i.konu) && konuUyar(m.b.konu, m.i.konu)).toBe(true);
+    }
+    // the reported example can no longer be built: a parcel company never writes about a fraud investigation
+    expect(konuUyar(g('G05').konu, b('B05').konu)).toBe(false);
+  });
+  it('the parcel topic drives the courier ability', () => {
+    expect(kargoMu(b('B02'), g('G01'))).toBe(true);
+    expect(kargoMu(b('B17'), g('G16'))).toBe(true);
+    expect(kargoMu(b('B17'), g('G03'))).toBe(false);
+  });
+  it('the real deck is roughly 64-66% scams', () => {
     const r = rngYeni(7);
     let olta = 0;
     const N = 20000;
     for (let k = 0; k < N; k++) olta += mesajKur(r, KD).olta ? 1 : 0;
     expect(olta / N).toBeGreaterThan(0.55);
     expect(olta / N).toBeLessThan(0.72);
+  });
+});
+
+describe('fake personal data (D-014)', () => {
+  it('the validators accept known-good values', () => {
+    expect(ibanGecerli('GB82 WEST 1234 5698 7654 32')).toBe(true); // ISO 13616 example
+    expect(tcGecerli('10000000146')).toBe(true); // a checksum-valid test number
+  });
+  it('generated IBANs and T.C. numbers are never valid', () => {
+    const r = rngYeni(5);
+    for (let k = 0; k < 10000; k++) {
+      const iban = sahteIban(r);
+      expect(iban).toMatch(/^TR\d{2}( \d{4}){5} \d{2}$/);
+      expect(ibanGecerli(iban)).toBe(false);
+      const tc = sahteTc(r);
+      expect(tc).toMatch(/^[1-9]\d{10}$/);
+      expect(tcGecerli(tc)).toBe(false);
+      expect(sahteKod(r)).toMatch(/^\d{6}$/);
+    }
+  });
+  it('fills placeholders and leaves other text alone', () => {
+    const r = rngYeni(1);
+    expect(sahteDoldur(r, 'Şu hesaba: {IBAN}')).toMatch(/^Şu hesaba: TR\d{2} /);
+    expect(sahteDoldur(r, 'Düz metin')).toBe('Düz metin');
   });
 });
 

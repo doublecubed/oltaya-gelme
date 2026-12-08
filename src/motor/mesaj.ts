@@ -1,10 +1,15 @@
 // Message builder and verdict (GDD "Mesaj üretici", "Hüküm", "Hedefli mesaj").
 
-import type { BahaneKarti, GonderenKarti, IstekKarti, KartDizini, Uygun } from './kartlar';
+import type { BahaneKarti, GonderenKarti, IstekKarti, KartDizini, Konu, Uygun } from './kartlar';
 import type { MesajMetni, VitrinTuru } from './durum';
 import { sec, sonraki, type Rng } from './rng';
+import { sahteDoldur, sahteKod } from './sahte';
 
 export const uyar = (a: Uygun, c: Uygun): boolean => a === 'hepsi' || c === 'hepsi' || a === c;
+
+/** Two cards are on the same topic if either is 'genel' or they share a tag (D-014, OI-022). */
+export const konuUyar = (a: Konu[], c: Konu[]): boolean =>
+  a.includes('genel') || c.includes('genel') || a.some((x) => c.includes(x));
 
 export function hukum(g: GonderenKarti, b: BahaneKarti, i: IstekKarti): boolean {
   const r = i.tablo[g.sinif];
@@ -29,11 +34,19 @@ export function altinKural(g: GonderenKarti, i: IstekKarti): number {
 
 export type KurulanMesaj = { g: GonderenKarti; b: BahaneKarti; i: IstekKarti; olta: boolean };
 
-/** Sender first, then a matching pretext, then a request matching both. */
+/**
+ * Sender first, then a pretext on the same topic, then a request that fits both (D-014).
+ * Mirrors mesaj_uret in veri/build_cards.py, whose checks guarantee the topic filters are
+ * never empty; the fit-only fallback is there so a bad deck cannot crash a game.
+ */
 export function mesajKur(rng: Rng, kd: KartDizini): KurulanMesaj {
   const g = sec(rng, kd.k.gonderen);
-  const b = sec(rng, kd.k.bahane.filter((x) => x.tema === null && uyar(g.uygun, x.uygun)));
-  const i = sec(rng, kd.k.istek.filter((x) => uyar(g.uygun, x.uygun) && uyar(b.uygun, x.uygun)));
+  const bUyan = kd.k.bahane.filter((x) => x.tema === null && uyar(g.uygun, x.uygun));
+  const bKonu = bUyan.filter((x) => konuUyar(g.konu, x.konu));
+  const b = sec(rng, bKonu.length ? bKonu : bUyan);
+  const iUyan = kd.k.istek.filter((x) => uyar(g.uygun, x.uygun) && uyar(b.uygun, x.uygun));
+  const iKonu = iUyan.filter((x) => konuUyar(g.konu, x.konu) && konuUyar(b.konu, x.konu));
+  const i = sec(rng, iKonu.length ? iKonu : iUyan);
   return { g, b, i, olta: hukum(g, b, i) };
 }
 
@@ -49,15 +62,29 @@ export function doldur(metin: string, sag: string, vitrin: string | null): strin
   return metin.split('{SAG}').join(sag).split('{VITRIN}').join(vitrin ?? '');
 }
 
+const KOD_KAYNAGI: Record<string, string> = { banka: 'BANKAN', eposta: 'E-POSTA', sosyal: 'Instagram' };
+
+/**
+ * A code-stealing request comes with the real service's code SMS, so the player sees the
+ * code the scammer is after (and the "never share it" line real services add).
+ */
+export function kodBildirimi(rng: Rng, i: IstekKarti): MesajMetni['kodBildirimi'] {
+  if (i.tur !== 'kod') return null;
+  const kimden = i.uygun === 'kisi' ? 'WhatsApp' : KOD_KAYNAGI[i.hesap] ?? 'Doğrulama';
+  return { kimden, metin: `Doğrulama kodunuz: ${sahteKod(rng)}. Bu kodu kimseyle paylaşmayın.` };
+}
+
 export function metinOlustur(
-  m: KurulanMesaj, sagAd: string, hedefli: boolean, vitrinDegeri: string | null,
+  rng: Rng, m: KurulanMesaj, sagAd: string, hedefli: boolean, vitrinDegeri: string | null,
 ): MesajMetni {
+  const bahane = hedefli && m.b.metin_hedefli ? doldur(m.b.metin_hedefli, sagAd, vitrinDegeri) : doldur(m.b.metin, sagAd, null);
   return {
     kanal: m.g.kanal,
     gonderenAd: doldur(m.g.ad, sagAd, null),
     gonderenAlt: m.g.alt,
-    bahane: hedefli && m.b.metin_hedefli ? doldur(m.b.metin_hedefli, sagAd, vitrinDegeri) : doldur(m.b.metin, sagAd, null),
-    istek: doldur(m.i.metin, sagAd, null),
+    bahane: sahteDoldur(rng, bahane),
+    istek: sahteDoldur(rng, doldur(m.i.metin, sagAd, null)),
+    kodBildirimi: kodBildirimi(rng, m.i),
   };
 }
 
@@ -67,7 +94,6 @@ export const ELE_BAHANE = 'B08';
 export const ELE_ISTEKLER = ['I05', 'I07', 'I09'];
 export const ELE_GONDEREN_ALT = '“Yeni numaram bu” · kayıtlı değil';
 
-// Mert's ability: pretexts or senders about parcels / delivery.
-// Not tagged in kartlar.json, so listed here (see open_issues.md).
-export const KARGO_BAHANE = new Set(['B02', 'B16']);
-export const KARGO_GONDEREN = new Set(['G05', 'G10', 'G16']);
+/** Mert's ability: the pretext or the sender is about parcels / delivery (topic 'kargo'). */
+export const kargoMu = (b: BahaneKarti | undefined, g: GonderenKarti | undefined): boolean =>
+  !!b?.konu.includes('kargo') || !!g?.konu.includes('kargo');

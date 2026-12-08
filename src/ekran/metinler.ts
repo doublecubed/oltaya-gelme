@@ -91,7 +91,7 @@ export function sonucSatirlari(am: AktifMesaj, hedefBenMiyim: boolean): SonucSat
 export const NASIL_OYNANIR = [
   'Beş gün boyunca hep birlikte oynuyorsunuz: ya hep birlikte kazanırsınız ya hep birlikte kaybedersiniz.',
   'Gündüz Zaman harcayıp görev yaparsınız, hesaplarınızı kilitler ve parolalarınızı güçlendirirsiniz. Sabah duyurulan gece taramasına göre plan yapın.',
-  'Akşam telefonlara mesaj gelir. Mesaj kime geldiyse onu sesli okur, gizlice ilk tahminini verir; sonra masa tartışır.',
+  'Akşam telefonlara mesaj gelir. Mesaj kime geldiyse önce kendisi okur ve gizlice ilk tahminini verir; sonra mesaj herkesin ekranına gelir ve masa tartışır.',
   'Mesajı alan karar verir: Uy, Doğrula ya da Engelle ve bildir. Mercek açılınca mesajın olta mı gerçek mi olduğu görünür.',
   'Beşinci gecenin sonunda görev hedefi tuttuysa ve Şehir Güven Endeksi 0\'ın üstündeyse kazanırsınız. Endeks 0\'a inerse oyun biter.',
 ];

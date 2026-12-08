@@ -4,6 +4,7 @@ import type { Oyuncu, Ozel } from '../motor/durum';
 import { KARTLAR } from '../veri/kartlar';
 import { HESAP_AD, NASIL_OYNANIR, PAROLA_AD, PAROLA_RENK, VITRIN_AD, VITRIN_SIRASI } from './metinler';
 import { Avatar, Ikon, UstHap, useOda } from './ortak';
+import { Portre, VitrinIkon } from './gorseller';
 
 export function Profil({ p, ozel }: { p: Oyuncu; ozel: Ozel | null }) {
   const k = KARTLAR.karakter.find((x) => x.id === p.karakter)!;
@@ -12,7 +13,7 @@ export function Profil({ p, ozel }: { p: Oyuncu; ozel: Ozel | null }) {
   return (
     <div class="kart dikey" style={{ gap: 12 }}>
       <div class="profil-ust">
-        <div class="profil-foto" style={{ background: '#efe7f7' }}>{k.ad.charAt(0)}</div>
+        <div class="profil-foto" style={{ background: '#efe7f7', overflow: 'hidden' }}><Portre karakter={k.id} boyut={76} /></div>
         <div class="esnek">
           <b>{kullanici}</b>
           <div class="profil-sayilar mt">
@@ -35,8 +36,12 @@ export function Profil({ p, ozel }: { p: Oyuncu; ozel: Ozel | null }) {
             const acik = p.vitrin.includes(v);
             return (
               <div key={v}>
-                <div class={`daire${acik ? ' acik' : ''}`}>{acik ? deger : deger ? Ikon.kilit(18) : '—'}</div>
+                <div class={`daire${acik ? ' acik' : ''}${deger ? '' : ' yok'}`}>
+                  <VitrinIkon tur={v} boyut={22} />
+                  {deger && !acik && <span class="kilit-rozet">{Ikon.kilit(11)}</span>}
+                </div>
                 {VITRIN_AD[v]}
+                {acik && <b class="vitrin-deger">{deger}</b>}
               </div>
             );
           })}
@@ -86,9 +91,9 @@ export function Kurulum() {
       <div class="dikey">
         {durum.oyuncular.map((p) => (
           <div class="oyuncu-satiri" key={p.id}>
-            <Avatar ad={p.ad} koltuk={p.koltuk} bagli={uyeler[p.id]?.bagli !== false} />
+            <Avatar ad={p.ad} koltuk={p.koltuk} karakter={p.karakter} bagli={uyeler[p.id]?.bagli !== false} />
             <div class="esnek"><b>{p.ad}</b><div class="soluk kucuk">{KARTLAR.karakter.find((k) => k.id === p.karakter)?.ad}</div></div>
-            {p.hazir && <span style={{ color: 'var(--yesil)' }}>{Ikon.tik()}</span>}
+            {p.hazir && <span style={{ color: 'var(--murekkep)' }}>{Ikon.tik()}</span>}
           </div>
         ))}
       </div>

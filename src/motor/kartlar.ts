@@ -7,17 +7,19 @@ import type { HesapTuru, VitrinTuru } from './durum';
 export type GonderenSinifi = 'kurum_k' | 'kurum_t' | 'bilinmeyen' | 'tanidik_k' | 'tanidik_y';
 export type Uygun = 'kurum' | 'kisi' | 'hepsi';
 export type Hukum = 'olta' | 'gercek' | 'say';
+/** Topic tag (D-014). 'genel' matches every topic. */
+export type Konu = 'banka' | 'kargo' | 'devlet' | 'sehir' | 'saglik' | 'okul' | 'sosyal' | 'odul' | 'kisi' | 'genel';
 
 export type GonderenKarti = {
-  id: string; sinif: GonderenSinifi; kanal: string; ad: string; alt: string; uygun: Uygun; zayif: number;
+  id: string; sinif: GonderenSinifi; kanal: string; ad: string; alt: string; uygun: Uygun; zayif: number; konu: Konu[];
 };
 export type BahaneKarti = {
   id: string; uygun: Uygun; zayif: number; zayif_tur: string | null; hitap: VitrinTuru | null;
-  metin_hedefli: string | null; metin: string; tema: string | null;
+  metin_hedefli: string | null; metin: string; tema: string | null; konu: Konu[];
 };
 export type IstekKarti = {
   id: string; tur: string; uygun: Uygun; hesap: HesapTuru; metin: string; kanca: number;
-  tablo: Record<GonderenSinifi, Hukum>; kalkan: boolean;
+  tablo: Record<GonderenSinifi, Hukum>; kalkan: boolean; konu: Konu[];
   gizli_iz?: { gorunen: string; dogrulaninca: string };
 };
 export type GorevKarti = {

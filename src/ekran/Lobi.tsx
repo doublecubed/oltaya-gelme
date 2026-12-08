@@ -5,6 +5,7 @@ import { odadanAyril } from '../ag/oda';
 import { KARTLAR } from '../veri/kartlar';
 import { git } from './yol';
 import { Avatar, Ikon, useOda, tost } from './ortak';
+import { Portre } from './gorseller';
 import { SON_ODA } from './Giris';
 import { kalici } from '../ag/kalici';
 
@@ -84,10 +85,10 @@ export function Lobi() {
           const k = p.karakter ? KARTLAR.karakter.find((x) => x.id === p.karakter) : null;
           return (
             <div class="oyuncu-satiri" key={p.id}>
-              <Avatar ad={p.ad} koltuk={i} bagli={uyeler[p.id]?.bagli !== false} />
+              <Avatar ad={p.ad} koltuk={i} karakter={p.karakter} bagli={uyeler[p.id]?.bagli !== false} />
               <div class="esnek">
                 <b>{p.ad}</b>
-                {p.id === durum.evSahibi && <span style={{ color: 'var(--yesil)', fontSize: 13 }}> ev sahibi</span>}
+                {p.id === durum.evSahibi && <span class="soluk" style={{ fontSize: 13 }}> ev sahibi</span>}
                 {p.id === uid && <span class="soluk kucuk"> · sen</span>}
                 <div class="soluk kucuk">{k ? k.ad : 'Karakter seçmedi'}{n > 1 ? ` · Sağındaki: ${sag.ad}` : ''}</div>
               </div>
@@ -112,10 +113,10 @@ export function Lobi() {
             <button key={k.id} class={`karakter${benim ? ' secili' : ''}${sahip && !benim ? ' alinmis' : ''}`}
               disabled={mesgul || (!!sahip && !benim)}
               onClick={() => gonder({ tur: 'karakterSec', veri: { karakter: benim ? null : k.id } })}>
-              <b>{k.ad}</b>
+              <div class="satir" style={{ gap: 8 }}><Portre karakter={k.id} boyut={44} /><b>{k.ad}</b></div>
               <small>{k.yas} · {k.meslek}</small>
               <small>{k.yetenek}</small>
-              {sahip && <small style={{ color: benim ? 'var(--yesil)' : undefined, fontWeight: 600 }}>{benim ? 'Senin karakterin' : `Seçti: ${sahip.ad}`}</small>}
+              {sahip && <small style={{ color: benim ? 'var(--murekkep)' : undefined, fontWeight: 600 }}>{benim ? 'Senin karakterin' : `Seçti: ${sahip.ad}`}</small>}
             </button>
           );
         })}
@@ -147,7 +148,7 @@ export function Lobi() {
       {evSahibiMiyim ? (
         <>
           <p class="satir soluk kucuk mt2">{Ikon.telefon(18)} Oyunu bu cihaz yönetiyor. Oyun boyunca bu sekme açık, ekran açık kalsın.</p>
-          <button class="btn kirmizi buyuk tam" disabled={!hazir || mesgul} onClick={() => gonder({ tur: 'basla' })}>Oyunu başlat</button>
+          <button class="btn koyu buyuk tam" disabled={!hazir || mesgul} onClick={() => gonder({ tur: 'basla' })}>Oyunu başlat</button>
           {!hazir && <p class="soluk kucuk ortala">{n < 2 ? 'En az iki oyuncu gerekiyor.' : 'Herkes bir karakter seçmeli.'}</p>}
         </>
       ) : (

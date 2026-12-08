@@ -10,10 +10,11 @@ import {
 import type { Eylem, RedNedeni } from './eylem';
 import type { GunKarti, KarakterKarti, KartDizini } from './kartlar';
 import {
-  altinKural, ELE_BAHANE, ELE_GONDEREN_ALT, ELE_ISTEKLER, hedefliMi, KARGO_BAHANE, KARGO_GONDEREN,
+  altinKural, ELE_BAHANE, ELE_GONDEREN_ALT, ELE_ISTEKLER, hedefliMi, kargoMu,
   mesajKur, metinOlustur,
 } from './mesaj';
 import { karistir, sec, type Rng } from './rng';
+import { sahteDoldur } from './sahte';
 import { SURE } from './zamanlama';
 
 export type Sonuc = { kabul: true; oyun: Oyun } | { kabul: false; neden: RedNedeni };
@@ -515,7 +516,7 @@ function mesajBaslat(c: Ctx, no: number) {
     const b = c.kd.bahane.get(ELE_BAHANE)!;
     const i = c.kd.istek.get(sec(c.rng, ELE_ISTEKLER))!;
     kanal = 'whatsapp';
-    metin = { kanal, gonderenAd: ele.ad, gonderenAlt: ELE_GONDEREN_ALT, bahane: b.metin, istek: i.metin };
+    metin = { kanal, gonderenAd: ele.ad, gonderenAlt: ELE_GONDEREN_ALT, bahane: b.metin, istek: sahteDoldur(c.rng, i.metin), kodBildirimi: null };
     sorulabilir = eleId;
     kayit = { gonderen: `ELE:${eleId}`, bahane: b.id, istek: i.id, olta: true, altinKural: 3, benYazdim: false };
   } else {
@@ -523,7 +524,7 @@ function mesajBaslat(c: Ctx, no: number) {
     hedefli = hedefliMi(c.rng, m.b, tp.vitrin, k.vitrin);
     const vd = hedefli && m.b.hitap ? k.vitrin[m.b.hitap as VitrinTuru] : null;
     kanal = m.g.kanal;
-    metin = metinOlustur(m, sag.ad, hedefli, vd);
+    metin = metinOlustur(c.rng, m, sag.ad, hedefli, vd);
     if (m.g.ad.includes('{SAG}')) sorulabilir = sag.id;
     kayit = {
       gonderen: m.g.id, bahane: m.b.id, istek: m.i.id, olta: m.olta, altinKural: altinKural(m.g, m.i),
@@ -631,7 +632,7 @@ function kararUygula(c: Ctx, deger: Karar) {
     am.ilkTahminDogru = dogru;
     oz.tahminGecmisi = [...oz.tahminGecmisi, { gun: c.d.gun, dogru, tur: istek.tur }];
     if (dogru) {
-      const kargo = KARGO_BAHANE.has(hm.bahane) || KARGO_GONDEREN.has(hm.gonderen);
+      const kargo = kargoMu(c.kd.bahane.get(hm.bahane), c.kd.gonderen.get(hm.gonderen));
       const adet = 1 + (kargo ? (k.yetenek_kod.kargo_ek_kelime ?? 0) : 0);
       kelimeVer(c, am.hedef, adet);
       sonuc.push(`kelime+${adet}`);

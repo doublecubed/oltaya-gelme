@@ -54,6 +54,7 @@ Template:
 - Description: The "within 3 points of `sim.py`" target compares win rates per strategy. `sim.py` models player decisions with probabilities (`ASSUMPTIONS`) and abstract message categories, and can optionally use the real deck. A real comparison needs bots that make the same probabilistic choices.
 - Impact: Balance is only sanity-checked for the midterm.
 - Status 2026-12-06: the smoke simulation (`src/sim/`, 300 games per strategy, 4 players) gives careful 82% (GDD 83%), block-all 55% (GDD 38%), verify-all 11% (GDD 5%), obey-all 0% (GDD 0%). Same ordering as the GDD. The bots are not a port of `sim.py`'s strategies, so the differences don't mean much yet.
+- Status 2026-12-08 (after D-014's topic tags and new cards): careful 84%, block-all 59%, verify-all 12%, obey-all 0%; deck olta rate 66.2%.
 - Next step / options: Port `sim.py`'s strategy bots and assumptions into `src/sim/` and compare against `sim.py` run on the real deck (`v0.3-kartlar`).
 
 ### OI-006: Some screens haven't been designed
@@ -108,19 +109,13 @@ Template:
 - Type: risk · Severity: medium · Status: open · Opened: 2026-12-06 · Milestone: before public release
 - Description: The imitation domains on the cards must not be real registered domains (GDD "Yazım kuralları", writing rules).
 - Impact: Legal and ethical risk if a card points at a real site.
-- Next step / options: Run a WHOIS/DNS check on every domain in `kartlar.json` before the site is made public.
+- Next step / options: Run a WHOIS/DNS check on every domain in `kartlar.json` before the site is made public. Added by D-014 and to be checked too: eokul-odeme.com, mhrs-randevu.net, kargo-adres.info, bankan-guvenlik.com, instagram-destek.com, kisa.link, hediye-kazan.club.
 
 ### OI-015: Data region and KVKK
 - Type: question · Severity: low · Status: open · Opened: 2026-12-06 · Milestone: phase 2
 - Description: Firebase has no region in Turkey. The research log (phase 2) falls under KVKK, Turkey's personal data protection law. Even without research logging, room data contains display names.
 - Impact: Disclosure in the information notice. Ethics board approval for research sessions.
 - Next step / options: Use `europe-west1`. Store no personal data beyond display names. Delete rooms after the game ends.
-
-### OI-016: Parcel-related cards are not tagged in the data
-- Type: tech-debt · Severity: low · Status: open · Opened: 2026-12-06 · Milestone: post-midterm
-- Description: Mert's ability applies to "kargo bahaneli" (parcel-pretext) messages, but `kartlar.json` has no tag for them. The engine lists B02, B16 (pretexts) and G05, G10, G16 (senders) in `src/motor/mesaj.ts`.
-- Impact: Editing card texts could silently change the ability.
-- Next step / options: Add a `kargo: true` field in `veri/build_cards.py` and read it in the engine.
 
 ### OI-017: What is the task card's `hesap` field for?
 - Type: question · Severity: low · Status: open · Opened: 2026-12-06 · Milestone: —
@@ -147,6 +142,20 @@ Template:
 - Next step / options: Always use the `-default-rtdb` namespace (as `test/uctanuca.test.ts` and `src/ag/firebase.ts` do). Noted in technical spec §15.
 
 ## Closed
+
+### OI-022: Generated messages can be incoherent
+- Type: design · Severity: medium · Status: resolved · Opened: 2026-12-07 · Milestone: M4
+- Description: The message generator (GDD "Mesaj üretici", `mesajKur` in `src/motor/mesaj.ts`) matches the three cards only on `uygun` (`kurum` / `kisi` / `hepsi`). Within "institution" anything goes, so a parcel company can write "An account opened in your name was used in a fraud investigation" followed by "Track your parcel in your parcel app". Reported in the first friends' playtest.
+- Impact: Silly messages break immersion and make some scams trivially obvious for the wrong reason (the mismatch, not the signal the game teaches).
+- Next step / options: Add topic tags (`konu`) to the three decks in `veri/build_cards.py` and filter on them in `mesajKur`; or author whole scenarios with a variable sender slot; or blacklist pairs. Any option needs a new D-entry (it deviates from the GDD) and a balance re-check with the simulation.
+- Resolution: 2026-12-08: topic tags plus 15 new cards. The builder only combines cards that share a topic, and the build script checks pool sizes and that every registered institution can send both kinds of message. A test draws 20,000 messages and checks every one. Balance re-checked (OI-005). D-014.
+
+### OI-016: Parcel-related cards are not tagged in the data
+- Type: tech-debt · Severity: low · Status: resolved · Opened: 2026-12-06 · Milestone: post-midterm
+- Description: Mert's ability applies to "kargo bahaneli" (parcel-pretext) messages, but `kartlar.json` had no tag for them. The engine listed B02, B16 (pretexts) and G05, G10, G16 (senders) in `src/motor/mesaj.ts`.
+- Impact: Editing card texts could silently change the ability.
+- Next step / options: Add a `kargo: true` field in `veri/build_cards.py` and read it in the engine.
+- Resolution: 2026-12-08: every message card has a `konu` tag; the ability checks for `kargo` (`kargoMu` in `src/motor/mesaj.ts`). D-014.
 
 ### OI-019: Realtime Database was created in test mode
 - Type: risk · Severity: high · Status: resolved · Opened: 2026-12-06 · Milestone: M2

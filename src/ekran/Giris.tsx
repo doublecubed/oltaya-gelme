@@ -89,7 +89,7 @@ export function Giris() {
             <button key={n} class={kapasite === n ? 'secili' : ''} onClick={() => setKapasite(n)}>{n} kişi</button>
           ))}
         </div>
-        <button class="btn kirmizi buyuk tam" disabled={mesgul} onClick={kur}>{mesgul ? 'Kuruluyor…' : 'Oda kur'}</button>
+        <button class="btn koyu buyuk tam" disabled={mesgul} onClick={kur}>{mesgul ? 'Kuruluyor…' : 'Oda kur'}</button>
       </div>
 
       <h2 class="h2">Açık odalar</h2>

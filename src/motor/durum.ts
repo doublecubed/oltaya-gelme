@@ -44,6 +44,8 @@ export type MesajMetni = {
   gonderenAlt: string;
   bahane: string;
   istek: string;
+  /** For code-stealing requests: the real service's code SMS that arrived just before (D-014). */
+  kodBildirimi: { kimden: string; metin: string } | null;
 };
 
 export type AktifMesaj = {

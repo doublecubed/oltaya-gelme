@@ -43,7 +43,7 @@ function aktifMesaj(v: unknown): AktifMesaj | null {
   const m = v as Partial<AktifMesaj>;
   return {
     no: m.no ?? 0, hedef: m.hedef ?? '', hedefli: !!m.hedefli, adim: m.adim ?? 'tahmin', kanal: m.kanal ?? '',
-    metin: yoksaNull(m.metin), sorulabilir: yoksaNull(m.sorulabilir),
+    metin: m.metin ? { ...m.metin, kodBildirimi: yoksaNull(m.metin.kodBildirimi) } : null, sorulabilir: yoksaNull(m.sorulabilir),
     soru: m.soru ? { kime: m.soru.kime, ulasildi: !!m.soru.ulasildi, cevap: yoksaNull(m.soru.cevap) } : null,
     tartismaSn: m.tartismaSn ?? 30, karar: yoksaNull(m.karar), bedavaDogrula: !!m.bedavaDogrula,
     olta: yoksaNull(m.olta), altinKural: yoksaNull(m.altinKural), gizliIz: yoksaNull(m.gizliIz),
@@ -76,7 +76,7 @@ export function ozelNormal(v: Ham): Ozel {
   return {
     parolaKelimeleri: { eposta: dizi(pk.eposta), banka: dizi(pk.banka), sosyal: dizi(pk.sosyal) },
     kelimeler: dizi(o.kelimeler), eldekiGorevler: dizi(o.eldekiGorevler),
-    mesaj: yoksaNull(o.mesaj) ?? b.mesaj, ilkTahmin: yoksaNull(o.ilkTahmin), soruIpucu: yoksaNull(o.soruIpucu),
+    mesaj: o.mesaj ? { ...o.mesaj, kodBildirimi: yoksaNull(o.mesaj.kodBildirimi) } : b.mesaj, ilkTahmin: yoksaNull(o.ilkTahmin), soruIpucu: yoksaNull(o.soruIpucu),
     gizliIz: yoksaNull(o.gizliIz), tahminGecmisi: dizi(o.tahminGecmisi),
   };
 }
